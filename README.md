@@ -24,7 +24,7 @@ Wrapperr is a website-based application for pulling Plex user statistics within 
 
 <br>
 
-![Image showing the introduction section of Wrapperr.](https://raw.githubusercontent.com/aunefyren/wrapperr/main/web/assets/img/example_01.PNG?raw=true)
+![Image showing the front page of Wrapperr.](web/assets/img/example_01.PNG)
 
 <br>
 
@@ -32,7 +32,11 @@ Wrapperr is a website-based application for pulling Plex user statistics within 
 - Custom timeframes for statistics
 - Plex Auth for login
 - Supports multiple Tautulli servers
-- Friendly, dynamic presentation of statistics with nice illustrations
+- Spotify Wrapped-style story: full-screen cards with progress bars, tap/swipe/arrow-key navigation, pause, and a "See it all" grid
+- Animated count-ups and card reveals (off for reduced-motion users)
+- A "viewing personality" card and a downloadable 1080×1920 summary image for sharing
+- Dark and light themes (or follow the system), on every page
+- Admin dashboard with a sidebar, setup checklist and status overview
 - Customizable text options
 - Customizable appearance/results
 - Statistics for movies, shows & music
@@ -47,7 +51,7 @@ Wrapperr is a website-based application for pulling Plex user statistics within 
 
 <br>
 
-![Image showing the show section of Wrapperr.](https://raw.githubusercontent.com/aunefyren/wrapperr/main/web/assets/img/example_02.PNG?raw=true)
+![Image showing story cards from a wrapped page.](web/assets/img/example_02.PNG)
 
 <br>
 
@@ -60,7 +64,7 @@ Wrapperr is a website-based application for pulling Plex user statistics within 
 
 <br>
 
-![Image showing the server-wide section of Wrapperr.](https://raw.githubusercontent.com/aunefyren/wrapperr/main/web/assets/img/example_03.PNG?raw=true)
+![Image showing the admin overview.](web/assets/img/example_03.PNG)
 
 <br>
 

@@ -16,7 +16,7 @@ function loadAdminPage() {
     }).replace(" ", "T");
 
     html += '<div class="form-group newline">';
-    html += '<div class="warning">!<br>The more unique days in the wrapped period, the more Tautulli API calls. It is recommended to enable "Cache results for later use" to prevent long load times.</div>';
+    html += '<div class="warning">The more unique days in the wrapped period, the more Tautulli API calls. It is recommended to enable "Cache results for later use" to prevent long load times.</div>';
     html += '</div>';
 
     html += '<div class="form-group">';
@@ -145,7 +145,7 @@ function loadAdminPage() {
     html += '</div>';
 	
     html += '<div class="form-group newline">';
-	html += '<div class="warning">!<br>Have this enabled to ensure short load times for users. Especially if the wrapped period is long.</div>';
+	html += '<div class="warning">Have this enabled to ensure short load times for users. Especially if the wrapped period is long.</div>';
     html += '</div>';
 
     html += '<div class="form-group newline">';

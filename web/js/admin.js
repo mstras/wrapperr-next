@@ -3,9 +3,23 @@ function topFunction() {
   document.documentElement.scrollTop = 0; // For Chrome, Firefox, IE and Opera
 }
 
+// authHeaderHtml is the top of the sign-in and first-run cards: they are
+// shown without the sidebar (STYLE_GUIDE.md §4.2).
+function authHeaderHtml(title, note) {
+    document.body.classList.add('admin-auth');
+    var html = '<div class="auth-head">';
+    html += '<img src="' + escapeHtml(assetUrl('logos/mark.svg')) + '" alt="" width="48" height="48">';
+    html += '<h2>' + escapeHtml(title) + '</h2>';
+    if(note) {
+        html += '<p class="form-note">' + escapeHtml(note) + '</p>';
+    }
+    html += '</div>';
+    return html;
+}
+
 function login_menu(basic_auth) {
     topFunction();
-    var html = '<h2>Admin login</h2>';
+    var html = authHeaderHtml('Admin login', 'Sign in to manage your Wrapperr server.');
     
     html += '<form id="password_login_form" data-submit="log_in" data-basic-auth="' + (basic_auth === true) + '">'
 
@@ -110,7 +124,7 @@ function log_in(basic_auth) {
 
 function set_password_form() {
     topFunction();
-    var html = '<h2>Create admin</h2>';
+    var html = authHeaderHtml('Create admin', 'First run: choose the account that manages this server.');
     
     html += '<form id="password_form" data-submit="set_password">'
 
@@ -193,15 +207,11 @@ function set_password() {
 
 function update_password_form() {
     topFunction();
+    setAdminPageTitle("Account and MFA", "The admin username, password and multi-factor authentication.");
+    setActiveNav("account");
 
-    var html = '<div class="form-group newline">';
-    html += buttonHtml({label: "Return", icon: "restart.svg", id: "admin_menu_return_button", action: "get_config"});
-    html += '</div>';
+    var html = '<div class="form-group newline"><h3>Admin account</h3></div>';
 
-    html += '<div class="form-group newline">';
-    html += '<hr>';
-    html += '</div>';
-    
     html += '<form id="update_password_form">'
 
     html += '<div class="form-group newline">';
@@ -488,69 +498,130 @@ function update_password() {
     return;
 }
 
+// The overview page (STYLE_GUIDE.md §4.2): setup checklist, status tiles and
+// a card per admin page. #account opens the account form instead.
 function loadAdminPage() {
+    if(window.location.hash === '#account') {
+        update_password_form();
+        return;
+    }
 
-    var html = `
-    <div class="admin-button-group">
-    <div class="form-group">`;
-    html += buttonHtml({label: "Admin settings", icon: "config.svg", action: "update_password_form"});
-    html += `</div>`;
+    topFunction();
+    setAdminPageTitle("Overview", "Status of your Wrapperr server at a glance.");
+    setActiveNav("overview");
 
-    html += `<div class="form-group">`;
-    html += buttonHtml({label: "Sign out", icon: "close.svg", id: "plex_signout_button", action: "sign_out"});
-    html += `</div>
-    </div>
-    `;
+    var tautulliReady = !(tautulli[0].tautulli_ip === '' || tautulli[0].tautulli_apikey === '' || tautulli[0].tautulli_length === '' || tautulli[0].tautulli_port == 0 || tautulli[0].tautulli_length == 0);
+    var settingsReady = timezone !== '';
+    var periodReady = !(wrapped_start === '' || wrapped_end === '');
+    var ready = tautulliReady && settingsReady && periodReady;
 
-    html += `<div class="form-group newline">`;
-    html += `<hr>`;
-    html += `</div>`;
+    var html = '<div class="dash">';
 
-    html += `<div class="form-group newline">`;
-    html += buttonHtml({label: "Tautulli settings", icon: "config.svg", id: "set_tautulli_settings", action: "TautulliPageRedirect"});
-    html += `</div>`;
+    // Greeting
+    html += '<section class="card dash-hero">';
+        html += '<div>';
+            html += '<p class="dash-kicker">' + (ready ? '<span class="pill pill-ok">Ready</span>' : '<span class="pill pill-bad">Setup needed</span>') + '</p>';
+            html += '<h2 class="dash-title">Welcome back' + (username ? ', ' + escapeHtml(username) : '') + '</h2>';
+            html += '<p class="dash-sub">' + escapeHtml(periodText()) + '</p>';
+        html += '</div>';
+        html += '<div class="dash-actions">';
+            html += '<a class="btn" href="' + escapeHtml((root || '') + '/') + '" target="_blank" rel="noopener"><img src="' + escapeHtml(assetUrl('external-link.svg')) + '" class="btn_logo" alt=""><span class="btn-label">Open wrapped page</span></a>';
+            html += buttonHtml({label: "Cache now", icon: "download.svg", action: "CachingPageRedirect", className: "btn-secondary", disabled: !ready, type: "button"});
+        html += '</div>';
+    html += '</section>';
 
-    html += `<div class="form-group newline">`;
-    html += buttonHtml({label: "Wrapperr settings", icon: "config.svg", id: "set_wrapperr_settings", action: "SettingsPageRedirect"});
-    html += `</div>`;
+    // Checklist while something is missing
+    if(!ready) {
+        html += '<section class="card">';
+        html += '<h3 class="card-title">Finish setting up</h3>';
+        html += '<ol class="checklist">';
+        html += checklistItem(tautulliReady, "Connect Tautulli", "IP or domain, port and API key.", "TautulliPageRedirect");
+        html += checklistItem(settingsReady, "Choose a timezone", "Used to split the history into days.", "SettingsPageRedirect");
+        html += checklistItem(periodReady, "Set the wrapped period", "The days the wrapped page covers.", "SettingsPageRedirect");
+        html += '</ol>';
+        html += '</section>';
+    }
 
-    html += `<div class="form-group newline">`;
-    html += buttonHtml({label: "Wrapperr customization", icon: "config.svg", id: "set_wrapperr_customization", action: "CustomizationPageRedirect"});
-    html += `</div>`;
+    // Status tiles
+    var servers = tautulli.map(function(server) { return '<span class="tautulli-server-badge">' + escapeHtml(server.tautulli_name || 'Tautulli') + '</span>'; }).join(' ');
+    html += '<div class="stat-grid">';
+    html += statTile("Wrapped period", escapeHtml(periodShort()), wrapped_dynamic ? 'Rolling' : 'Fixed dates');
+    html += statTile("Tautulli", escapeHtml(String(tautulli.length)) + ' server' + (tautulli.length === 1 ? '' : 's'), servers);
+    html += statTile("Sign-in", plex_auth ? 'Plex Auth' : 'Username search', plex_auth ? 'Users sign in with Plex' : 'Anyone can search by name');
+    html += statTile("Caching", onOff(use_cache), use_cache ? 'History is kept between visits' : 'Every visit asks Tautulli');
+    html += statTile("Share links", onOff(create_share_links), 'Valid for 7 days');
+    html += statTile("Posters", onOff(enable_posters), enable_posters ? 'Kept for ' + escapeHtml(poster_cache_max_age_days) + ' days' : 'Illustrations only');
+    html += statTile("Timezone", escapeHtml(timezone || '—'), '');
+    html += statTile("Log file", onOff(use_logs), '');
+    html += '</div>';
 
-    html += `<div class="form-group newline">`;
-    html += buttonHtml({label: "Caching", icon: "download.svg", id: "caching_menu", action: "CachingPageRedirect"});
-    html += `</div>`;
+    // Pages
+    html += '<h3 class="section-title">Manage</h3>';
+    html += '<div class="tile-grid">';
+    html += pageTile("set_tautulli_settings", "TautulliPageRedirect", "config.svg", "Tautulli", "Servers, API keys, libraries and connection tests.", !tautulliReady, false);
+    html += pageTile("set_wrapperr_settings", "SettingsPageRedirect", "config.svg", "Settings", "Wrapped period, timezone, sign-in mode and server options.", !settingsReady || !periodReady, false);
+    html += pageTile("set_wrapperr_customization", "CustomizationPageRedirect", "tweak.svg", "Customization", "Which cards show up and every sentence on them.", false, false);
+    html += pageTile("caching_menu", "CachingPageRedirect", "download.svg", "Caching", "Download the wrapped period from Tautulli ahead of time.", false, !ready);
+    html += pageTile("log_menu", "LogsPageRedirect", "document.svg", "Log", "Recent events from the Wrapperr log file.", false, !use_logs);
+    html += pageTile("users_menu", "UsersPageRedirect", "users.svg", "Users", "Who has unwrapped, ignore users, view their wrapped page.", false, false);
+    html += '</div>';
 
-    html += `<div class="form-group newline">`;
-    html += buttonHtml({label: "Log", icon: "document.svg", id: "log_menu", action: "LogsPageRedirect"});
-    html += `</div>`;
-
-    html += `<div class="form-group newline">`;
-    html += buttonHtml({label: "Users", icon: "users.svg", id: "users_menu", action: "UsersPageRedirect"});
-    html += `</div>`;
+    html += '</div>';
 
     document.getElementById("setup").innerHTML = html;
+}
 
-    if(timezone === '') {
-        document.getElementById("set_wrapperr_settings").classList.add('btn-needs-setup');
-        document.getElementById("caching_menu").disabled = true;
-    }
+function onOff(value) {
+    return value ? '<span class="pill pill-ok">On</span>' : '<span class="pill pill-muted">Off</span>';
+}
 
-    if(wrapped_start === '' || wrapped_end === '') {
-        document.getElementById("set_wrapperr_customization").classList.add('btn-needs-setup');
-        document.getElementById("caching_menu").disabled = true;
-    }
+function statTile(label, value, note) {
+    return '<div class="stat-tile"><p class="stat-label">' + escapeHtml(label) + '</p><p class="stat-value">' + value + '</p>' +
+        (note ? '<p class="stat-note">' + note + '</p>' : '') + '</div>';
+}
 
-    if(tautulli[0].tautulli_ip === '' || tautulli[0].tautulli_apikey === '' || tautulli[0].tautulli_length === '' || tautulli[0].tautulli_port == 0 || tautulli[0].tautulli_length == 0) {
-        document.getElementById("set_tautulli_settings").classList.add('btn-needs-setup');
-        document.getElementById("caching_menu").disabled = true;
-    }
+function pageTile(id, action, icon, title, description, needsSetup, disabled) {
+    return '<button type="button" class="page-tile' + (needsSetup ? ' btn-needs-setup' : '') + '" id="' + id + '" data-action="' + action + '"' + (disabled ? ' disabled' : '') + '>' +
+        '<span class="page-tile-icon"><img src="' + escapeHtml(assetUrl(icon)) + '" alt=""></span>' +
+        '<span class="page-tile-text"><span class="page-tile-title">' + escapeHtml(title) + (needsSetup ? ' <span class="pill pill-bad">Needs setup</span>' : '') + '</span>' +
+        '<span class="page-tile-desc">' + escapeHtml(description) + '</span></span></button>';
+}
 
-    if(!use_logs) {
-        document.getElementById("log_menu").disabled = true;
+function checklistItem(done, title, description, action) {
+    return '<li class="checklist-item' + (done ? ' is-done' : '') + '">' +
+        '<span class="checklist-mark" aria-hidden="true"></span>' +
+        '<span class="checklist-text"><b>' + escapeHtml(title) + '</b><span>' + escapeHtml(description) + '</span></span>' +
+        (done ? '<span class="pill pill-ok">Done</span>' : buttonHtml({label: "Open", icon: "config.svg", action: action, className: "btn-compact", type: "button"})) +
+        '</li>';
+}
+
+function formatAdminDate(date) {
+    try {
+        return date.toLocaleDateString(undefined, {year: 'numeric', month: 'short', day: 'numeric'});
+    } catch (e) {
+        return String(date);
     }
 }
+
+function periodShort() {
+    if(wrapped_dynamic) {
+        return 'Last ' + wrapped_dynamic_days + ' days';
+    }
+    if(!(wrapped_start instanceof Date) || !(wrapped_end instanceof Date)) {
+        return '—';
+    }
+    return formatAdminDate(wrapped_start) + ' – ' + formatAdminDate(wrapped_end);
+}
+
+function periodText() {
+    return 'Wrapped period: ' + periodShort() + '.';
+}
+
+window.addEventListener('hashchange', function() {
+    if(!document.body.classList.contains('admin-auth')) {
+        loadAdminPage();
+    }
+});
 
 registerActions({
     log_in: function(form) { log_in(form.getAttribute("data-basic-auth") === "true"); },

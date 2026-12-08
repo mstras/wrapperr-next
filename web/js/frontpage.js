@@ -10,7 +10,6 @@ var plex_public_url = "";
 var wrapperr_configured = false;
 var api_url = window.location.origin + "/api/";
 var application_name = "Wrapperr";
-var application_name = "Error";
 
 var url = "";
 var code = 0;
@@ -48,9 +47,9 @@ document.onreadystatechange = function() {
                         // Clean up the sessionStorage entry
                         sessionStorage.removeItem(viewWrappedAsUser);
                         // Load the wrapped page directly
-                        document.getElementById('loading').style.display = "none";
+                        document.getElementById('loading').hidden = true;
                         document.getElementById('intro_text').innerHTML = '';
-                        document.getElementById('stats').innerHTML = '<img id="loading_icon" class="spinner spinner-block" src="./assets/loading.gif" alt="Loading...">';
+                        document.getElementById('stats').innerHTML = '<span id="loading_icon" class="spinner spinner-block" role="status" aria-label="Loading..."></span>';
                         // Get functions first, then load the page
                         get_wrapper_version_for_admin(parsedData);
                         return;
@@ -65,10 +64,10 @@ document.onreadystatechange = function() {
 
             // If a hash is received, attempt to load shared link
             if(hash !== null) {
-                document.getElementById('loading').style.display = "none";
+                document.getElementById('loading').hidden = true;
                 link_mode = true;
                 document.getElementById('intro_text').innerHTML = '';
-                document.getElementById('stats').innerHTML = '<img id="loading_icon" class="spinner spinner-block" src="./assets/loading.gif" alt="Loading...">';
+                document.getElementById('stats').innerHTML = '<span id="loading_icon" class="spinner spinner-block" role="status" aria-label="Loading..."></span>';
             }
 
             // Contact the Wrapperr API to get configuration details

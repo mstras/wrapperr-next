@@ -18,7 +18,44 @@ var pageTextFields = [
     {key: "wrapperr_not_configured", label: "Error: Wrapperr not set up"},
     {key: "wrapperr_popup_blocked", label: "Error: Plex pop-up blocked"},
     {key: "wrapperr_plex_error", label: "Error: Plex sign-in failed"},
-    {key: "wrapperr_api_error", label: "Error: unreadable server reply"}
+    {key: "wrapperr_api_error", label: "Error: unreadable server reply"},
+    {key: "wrapperr_story_start", label: "Intro 'start' button on the wrapped page"},
+    {key: "wrapperr_story_replay", label: "'Watch again' button at the end"},
+    {key: "wrapperr_story_next", label: "Story 'next' button hint"},
+    {key: "wrapperr_story_previous", label: "Story 'previous' button hint"},
+    {key: "wrapperr_story_pause", label: "Story 'pause' button hint"},
+    {key: "wrapperr_story_play", label: "Story 'play' button hint"},
+    {key: "wrapperr_story_close", label: "Story 'close' button hint"},
+    {key: "wrapperr_story_grid", label: "'See it all' button (all cards at once)"},
+    {key: "wrapperr_story_view", label: "'Story view' button (back to one card at a time)"},
+    {key: "wrapperr_story_show_all", label: "'Show the full list' button under a top list"},
+    {key: "wrapperr_story_slide_of", label: "Card counter for screen readers ({current}, {total})"},
+    {key: "wrapperr_share_card_title", label: "Heading of the summary card"},
+    {key: "wrapperr_share_card_download", label: "'Download image' button"},
+    {key: "wrapperr_share_card_share", label: "'Share image' button"},
+    {key: "wrapperr_share_card_saved", label: "Message after saving the image"},
+    {key: "wrapperr_share_card_failed", label: "Error: image could not be made"},
+    {key: "wrapperr_share_card_minutes", label: "Summary card: minutes label"},
+    {key: "wrapperr_share_card_plays", label: "Summary card: plays label"},
+    {key: "wrapperr_share_card_top_movies", label: "Summary card: top movies heading"},
+    {key: "wrapperr_share_card_top_shows", label: "Summary card: top shows heading"},
+    {key: "wrapperr_share_card_top_artists", label: "Summary card: top artists heading"},
+    {key: "wrapperr_label_movies", label: "Short label: movies"},
+    {key: "wrapperr_label_shows", label: "Short label: shows"},
+    {key: "wrapperr_label_music", label: "Short label: music"},
+    {key: "wrapperr_personality_title", label: "Personality card heading"},
+    {key: "wrapperr_personality_explorer", label: "Personality: a bit of everything"},
+    {key: "wrapperr_personality_explorer_text", label: "Personality text: a bit of everything"},
+    {key: "wrapperr_personality_cinephile", label: "Personality: mostly movies"},
+    {key: "wrapperr_personality_cinephile_text", label: "Personality text: mostly movies"},
+    {key: "wrapperr_personality_binger", label: "Personality: mostly shows"},
+    {key: "wrapperr_personality_binger_text", label: "Personality text: mostly shows"},
+    {key: "wrapperr_personality_audiophile", label: "Personality: mostly music"},
+    {key: "wrapperr_personality_audiophile_text", label: "Personality text: mostly music"},
+    {key: "wrapperr_personality_completionist", label: "Personality: finishes every movie"},
+    {key: "wrapperr_personality_completionist_text", label: "Personality text: finishes every movie"},
+    {key: "wrapperr_personality_time_traveler", label: "Personality: loves older titles"},
+    {key: "wrapperr_personality_time_traveler_text", label: "Personality text: loves older titles"}
 ];
 
 function loadAdminPage() {
@@ -87,7 +124,7 @@ function loadAdminPage() {
     html += '</div>';
 
     html += '<div class="form-group newline">';
-    html += '<div class="warning">!<br>You can use string variables within the custom text.<br><a href="https://github.com/aunefyren/wrapperr/wiki/Wrapperr-customization" target="_blank">Read more here</a>.</div>';
+    html += '<div class="warning">You can use string variables within the custom text.<br><a href="https://github.com/aunefyren/wrapperr/wiki/Wrapperr-customization" target="_blank">Read more here</a>.</div>';
     html += '</div>';
 
     html += '<div class="form-group newline">';
@@ -969,7 +1006,7 @@ function loadAdminPage() {
     html += '</div>';
 
     html += '<div class="form-group newline">';
-    html += '<div class="warning">!<br>Many of the settings here need a clean cache to be applied.</div>';
+    html += '<div class="warning">Many of the settings here need a clean cache to be applied.</div>';
     html += '</div>';
 
     html += '<div class="form-group" title="Clear the cache now to include the newest settings.">';

@@ -1,12 +1,44 @@
-// adminPageHeaderHtml is the top of every admin sub-page (STYLE_GUIDE.md §4.2):
-// the Return button, then a rule.
+// adminPageHeaderHtml was the Return button and rule at the top of every
+// sub-page. The sidebar (STYLE_GUIDE.md §4.2) replaces it, so it is empty;
+// page scripts still call it.
 function adminPageHeaderHtml() {
-    var html = '<div class="form-group newline">';
-    html += buttonHtml({label: "Return", icon: "restart.svg", id: "admin_menu_return_button", action: "AdminPageRedirect"});
-    html += '</div>';
-    html += '<div class="form-group newline"><hr></div>';
-    return html;
+    return '';
 }
+
+// setAdminPageTitle changes the title and description in the top bar.
+function setAdminPageTitle(title, description) {
+    var titleElement = document.getElementById('page_title');
+    var descElement = document.getElementById('page_desc');
+    if (titleElement) { titleElement.textContent = title; }
+    if (descElement) { descElement.textContent = description || ''; }
+}
+
+// setActiveNav marks the sidebar link of the open page.
+function setActiveNav(key) {
+    document.querySelectorAll('.sidebar [data-nav]').forEach(function(link) {
+        if (link.getAttribute('data-nav') === key) {
+            link.setAttribute('aria-current', 'page');
+        } else {
+            link.removeAttribute('aria-current');
+        }
+    });
+}
+
+// toggleSidebar opens or closes the sidebar on narrow screens.
+function toggleSidebar(open) {
+    var body = document.body;
+    var isOpen = typeof open === 'boolean' ? open : !body.classList.contains('sidebar-open');
+    body.classList.toggle('sidebar-open', isOpen);
+    document.querySelectorAll('.topbar-menu').forEach(function(button) {
+        button.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+}
+
+document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape' && document.body.classList.contains('sidebar-open')) {
+        toggleSidebar(false);
+    }
+});
 
 // adminFormMessageHtml is the result line above a page's primary button (§7).
 function adminFormMessageHtml(id) {
@@ -43,11 +75,12 @@ function get_wrapper_version() {
             }
             
             if(!result.error) {
-                document.getElementById('github_link').textContent = 'GitHub (' + result.wrapperr_version + ')';
+                document.getElementById('github_link').textContent = 'GitHub · ' + result.wrapperr_version;
+                wrapperr_version = result.wrapperr_version;
 
                 if(result.application_name && result.application_name !== '') {
-                    document.getElementById('application_name').textContent = result.application_name + ' Setup';
-                    document.title = result.application_name;
+                    document.getElementById('application_name').textContent = result.application_name;
+                    document.title = result.application_name + ' admin';
                 }
 
                 if(result.wrapperr_root != "") {
@@ -337,6 +370,7 @@ function get_config() {
                     root = "/" + wrapperr_root
                 }
 
+                document.body.classList.remove('admin-auth');
                 loadAdminPage();
             }
         }
@@ -411,5 +445,6 @@ registerActions({
     LogsPageRedirect: function() { LogsPageRedirect(); },
     UsersPageRedirect: function() { UsersPageRedirect(); },
     get_config: function() { get_config(); },
-    sign_out: function() { sign_out(); }
+    sign_out: function() { sign_out(); },
+    toggle_sidebar: function() { toggleSidebar(); }
 });
