@@ -30,7 +30,7 @@ function wrapped_link_actions(hash) {
 
             if(result.error) {
                 var statsDiv = document.getElementById('stats');
-                statsDiv.innerHTML = '<p></p><img id="bored_image" class="illustration illustration-bored" src="assets/img/bored.svg" alt="">';
+                statsDiv.innerHTML = '<img id="bored_image" class="illustration illustration-bored" src="assets/img/bored.svg" alt=""><p class="front-error"></p>';
                 statsDiv.querySelector('p').textContent = result.error;
             } else {
                 results = result.content.data;
@@ -326,14 +326,18 @@ function apply_version_result_settings(result, options) {
         }
         document.title = result.application_name;
         application_name = result.application_name;
+        document.querySelectorAll('.front-brand-name').forEach(function(element) {
+            element.textContent = result.application_name;
+        });
     }
 
     // Set the theme option
     winter_theme = result.winter_theme;
     if(winter_theme) {
-        document.getElementById('snowflakes').style.display = "block";
-        document.getElementById('snowflakes2').style.display = "block";
-        document.getElementById('background_image').style.backgroundImage = "url('assets/winter.webp')";
+        document.body.classList.add('winter');
+        document.getElementById('snowflakes').hidden = false;
+        document.getElementById('snowflakes2').hidden = false;
+        document.getElementById('background_image').hidden = false;
     }
 }
 
@@ -398,9 +402,11 @@ function get_wrapper_version(link_mode, hash) {
                 }   
 
                 // Remove the loading screen after one second
+                var loading = document.getElementById('loading');
+                loading.classList.add('loading-done');
                 setTimeout(function(){
-                    document.getElementById('loading').style.display = "none";
-                },1000);
+                    loading.hidden = true;
+                },400);
             } else {
                 // Link mode
                 console.log("Getting link page...");

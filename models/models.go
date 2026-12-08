@@ -127,47 +127,121 @@ type WrapperrCustomize struct {
 
 	// Wording of the front page, the share-link box and the wrapped page's
 	// buttons and errors (STYLE_GUIDE.md §6). Listed in pageTextFields.
-	WrapperrPlexSignIn             string `json:"wrapperr_plex_sign_in"`
-	WrapperrLoading                string `json:"wrapperr_loading"`
-	WrapperrUnwrap                 string `json:"wrapperr_unwrap"`
-	WrapperrSignOut                string `json:"wrapperr_sign_out"`
-	WrapperrSearchEmpty            string `json:"wrapperr_search_empty"`
-	WrapperrNotConfigured          string `json:"wrapperr_not_configured"`
-	WrapperrPopupBlocked           string `json:"wrapperr_popup_blocked"`
-	WrapperrPlexError              string `json:"wrapperr_plex_error"`
-	WrapperrApiError               string `json:"wrapperr_api_error"`
-	WrapperrShareButton            string `json:"wrapperr_share_button"`
-	WrapperrReturn                 string `json:"wrapperr_return"`
-	WrapperrShareLinkTitle         string `json:"wrapperr_share_link_title"`
-	WrapperrShareLinkCopy          string `json:"wrapperr_share_link_copy"`
-	WrapperrShareLinkOpen          string `json:"wrapperr_share_link_open"`
-	WrapperrShareLinkDelete        string `json:"wrapperr_share_link_delete"`
-	WrapperrShareLinkDeleteConfirm string `json:"wrapperr_share_link_delete_confirm"`
-	WrapperrShareLinkCopied        string `json:"wrapperr_share_link_copied"`
-	WrapperrShareLinkCopyFailed    string `json:"wrapperr_share_link_copy_failed"`
+	WrapperrPlexSignIn                   string `json:"wrapperr_plex_sign_in"`
+	WrapperrLoading                      string `json:"wrapperr_loading"`
+	WrapperrUnwrap                       string `json:"wrapperr_unwrap"`
+	WrapperrSignOut                      string `json:"wrapperr_sign_out"`
+	WrapperrSearchEmpty                  string `json:"wrapperr_search_empty"`
+	WrapperrNotConfigured                string `json:"wrapperr_not_configured"`
+	WrapperrPopupBlocked                 string `json:"wrapperr_popup_blocked"`
+	WrapperrPlexError                    string `json:"wrapperr_plex_error"`
+	WrapperrApiError                     string `json:"wrapperr_api_error"`
+	WrapperrShareButton                  string `json:"wrapperr_share_button"`
+	WrapperrReturn                       string `json:"wrapperr_return"`
+	WrapperrShareLinkTitle               string `json:"wrapperr_share_link_title"`
+	WrapperrShareLinkCopy                string `json:"wrapperr_share_link_copy"`
+	WrapperrShareLinkOpen                string `json:"wrapperr_share_link_open"`
+	WrapperrShareLinkDelete              string `json:"wrapperr_share_link_delete"`
+	WrapperrShareLinkDeleteConfirm       string `json:"wrapperr_share_link_delete_confirm"`
+	WrapperrShareLinkCopied              string `json:"wrapperr_share_link_copied"`
+	WrapperrShareLinkCopyFailed          string `json:"wrapperr_share_link_copy_failed"`
+	WrapperrStoryStart                   string `json:"wrapperr_story_start"`
+	WrapperrStoryReplay                  string `json:"wrapperr_story_replay"`
+	WrapperrStoryNext                    string `json:"wrapperr_story_next"`
+	WrapperrStoryPrevious                string `json:"wrapperr_story_previous"`
+	WrapperrStoryPause                   string `json:"wrapperr_story_pause"`
+	WrapperrStoryPlay                    string `json:"wrapperr_story_play"`
+	WrapperrStoryClose                   string `json:"wrapperr_story_close"`
+	WrapperrStoryGrid                    string `json:"wrapperr_story_grid"`
+	WrapperrStoryView                    string `json:"wrapperr_story_view"`
+	WrapperrStoryShowAll                 string `json:"wrapperr_story_show_all"`
+	WrapperrStorySlideOf                 string `json:"wrapperr_story_slide_of"`
+	WrapperrShareCardTitle               string `json:"wrapperr_share_card_title"`
+	WrapperrShareCardDownload            string `json:"wrapperr_share_card_download"`
+	WrapperrShareCardShare               string `json:"wrapperr_share_card_share"`
+	WrapperrShareCardSaved               string `json:"wrapperr_share_card_saved"`
+	WrapperrShareCardFailed              string `json:"wrapperr_share_card_failed"`
+	WrapperrShareCardMinutes             string `json:"wrapperr_share_card_minutes"`
+	WrapperrShareCardPlays               string `json:"wrapperr_share_card_plays"`
+	WrapperrShareCardTopMovies           string `json:"wrapperr_share_card_top_movies"`
+	WrapperrShareCardTopShows            string `json:"wrapperr_share_card_top_shows"`
+	WrapperrShareCardTopArtists          string `json:"wrapperr_share_card_top_artists"`
+	WrapperrLabelMovies                  string `json:"wrapperr_label_movies"`
+	WrapperrLabelShows                   string `json:"wrapperr_label_shows"`
+	WrapperrLabelMusic                   string `json:"wrapperr_label_music"`
+	WrapperrPersonalityTitle             string `json:"wrapperr_personality_title"`
+	WrapperrPersonalityExplorer          string `json:"wrapperr_personality_explorer"`
+	WrapperrPersonalityExplorerText      string `json:"wrapperr_personality_explorer_text"`
+	WrapperrPersonalityCinephile         string `json:"wrapperr_personality_cinephile"`
+	WrapperrPersonalityCinephileText     string `json:"wrapperr_personality_cinephile_text"`
+	WrapperrPersonalityBinger            string `json:"wrapperr_personality_binger"`
+	WrapperrPersonalityBingerText        string `json:"wrapperr_personality_binger_text"`
+	WrapperrPersonalityAudiophile        string `json:"wrapperr_personality_audiophile"`
+	WrapperrPersonalityAudiophileText    string `json:"wrapperr_personality_audiophile_text"`
+	WrapperrPersonalityCompletionist     string `json:"wrapperr_personality_completionist"`
+	WrapperrPersonalityCompletionistText string `json:"wrapperr_personality_completionist_text"`
+	WrapperrPersonalityTimeTraveler      string `json:"wrapperr_personality_time_traveler"`
+	WrapperrPersonalityTimeTravelerText  string `json:"wrapperr_personality_time_traveler_text"`
 }
 
 // pageTextFields maps the JSON name of each page-text field to the field.
 func (c *WrapperrCustomize) pageTextFields() map[string]*string {
 	return map[string]*string{
-		"wrapperr_plex_sign_in":              &c.WrapperrPlexSignIn,
-		"wrapperr_loading":                   &c.WrapperrLoading,
-		"wrapperr_unwrap":                    &c.WrapperrUnwrap,
-		"wrapperr_sign_out":                  &c.WrapperrSignOut,
-		"wrapperr_search_empty":              &c.WrapperrSearchEmpty,
-		"wrapperr_not_configured":            &c.WrapperrNotConfigured,
-		"wrapperr_popup_blocked":             &c.WrapperrPopupBlocked,
-		"wrapperr_plex_error":                &c.WrapperrPlexError,
-		"wrapperr_api_error":                 &c.WrapperrApiError,
-		"wrapperr_share_button":              &c.WrapperrShareButton,
-		"wrapperr_return":                    &c.WrapperrReturn,
-		"wrapperr_share_link_title":          &c.WrapperrShareLinkTitle,
-		"wrapperr_share_link_copy":           &c.WrapperrShareLinkCopy,
-		"wrapperr_share_link_open":           &c.WrapperrShareLinkOpen,
-		"wrapperr_share_link_delete":         &c.WrapperrShareLinkDelete,
-		"wrapperr_share_link_delete_confirm": &c.WrapperrShareLinkDeleteConfirm,
-		"wrapperr_share_link_copied":         &c.WrapperrShareLinkCopied,
-		"wrapperr_share_link_copy_failed":    &c.WrapperrShareLinkCopyFailed,
+		"wrapperr_plex_sign_in":                   &c.WrapperrPlexSignIn,
+		"wrapperr_loading":                        &c.WrapperrLoading,
+		"wrapperr_unwrap":                         &c.WrapperrUnwrap,
+		"wrapperr_sign_out":                       &c.WrapperrSignOut,
+		"wrapperr_search_empty":                   &c.WrapperrSearchEmpty,
+		"wrapperr_not_configured":                 &c.WrapperrNotConfigured,
+		"wrapperr_popup_blocked":                  &c.WrapperrPopupBlocked,
+		"wrapperr_plex_error":                     &c.WrapperrPlexError,
+		"wrapperr_api_error":                      &c.WrapperrApiError,
+		"wrapperr_share_button":                   &c.WrapperrShareButton,
+		"wrapperr_return":                         &c.WrapperrReturn,
+		"wrapperr_share_link_title":               &c.WrapperrShareLinkTitle,
+		"wrapperr_share_link_copy":                &c.WrapperrShareLinkCopy,
+		"wrapperr_share_link_open":                &c.WrapperrShareLinkOpen,
+		"wrapperr_share_link_delete":              &c.WrapperrShareLinkDelete,
+		"wrapperr_share_link_delete_confirm":      &c.WrapperrShareLinkDeleteConfirm,
+		"wrapperr_share_link_copied":              &c.WrapperrShareLinkCopied,
+		"wrapperr_share_link_copy_failed":         &c.WrapperrShareLinkCopyFailed,
+		"wrapperr_story_start":                    &c.WrapperrStoryStart,
+		"wrapperr_story_replay":                   &c.WrapperrStoryReplay,
+		"wrapperr_story_next":                     &c.WrapperrStoryNext,
+		"wrapperr_story_previous":                 &c.WrapperrStoryPrevious,
+		"wrapperr_story_pause":                    &c.WrapperrStoryPause,
+		"wrapperr_story_play":                     &c.WrapperrStoryPlay,
+		"wrapperr_story_close":                    &c.WrapperrStoryClose,
+		"wrapperr_story_grid":                     &c.WrapperrStoryGrid,
+		"wrapperr_story_view":                     &c.WrapperrStoryView,
+		"wrapperr_story_show_all":                 &c.WrapperrStoryShowAll,
+		"wrapperr_story_slide_of":                 &c.WrapperrStorySlideOf,
+		"wrapperr_share_card_title":               &c.WrapperrShareCardTitle,
+		"wrapperr_share_card_download":            &c.WrapperrShareCardDownload,
+		"wrapperr_share_card_share":               &c.WrapperrShareCardShare,
+		"wrapperr_share_card_saved":               &c.WrapperrShareCardSaved,
+		"wrapperr_share_card_failed":              &c.WrapperrShareCardFailed,
+		"wrapperr_share_card_minutes":             &c.WrapperrShareCardMinutes,
+		"wrapperr_share_card_plays":               &c.WrapperrShareCardPlays,
+		"wrapperr_share_card_top_movies":          &c.WrapperrShareCardTopMovies,
+		"wrapperr_share_card_top_shows":           &c.WrapperrShareCardTopShows,
+		"wrapperr_share_card_top_artists":         &c.WrapperrShareCardTopArtists,
+		"wrapperr_label_movies":                   &c.WrapperrLabelMovies,
+		"wrapperr_label_shows":                    &c.WrapperrLabelShows,
+		"wrapperr_label_music":                    &c.WrapperrLabelMusic,
+		"wrapperr_personality_title":              &c.WrapperrPersonalityTitle,
+		"wrapperr_personality_explorer":           &c.WrapperrPersonalityExplorer,
+		"wrapperr_personality_explorer_text":      &c.WrapperrPersonalityExplorerText,
+		"wrapperr_personality_cinephile":          &c.WrapperrPersonalityCinephile,
+		"wrapperr_personality_cinephile_text":     &c.WrapperrPersonalityCinephileText,
+		"wrapperr_personality_binger":             &c.WrapperrPersonalityBinger,
+		"wrapperr_personality_binger_text":        &c.WrapperrPersonalityBingerText,
+		"wrapperr_personality_audiophile":         &c.WrapperrPersonalityAudiophile,
+		"wrapperr_personality_audiophile_text":    &c.WrapperrPersonalityAudiophileText,
+		"wrapperr_personality_completionist":      &c.WrapperrPersonalityCompletionist,
+		"wrapperr_personality_completionist_text": &c.WrapperrPersonalityCompletionistText,
+		"wrapperr_personality_time_traveler":      &c.WrapperrPersonalityTimeTraveler,
+		"wrapperr_personality_time_traveler_text": &c.WrapperrPersonalityTimeTravelerText,
 	}
 }
 

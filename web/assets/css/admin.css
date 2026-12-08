@@ -1,98 +1,266 @@
-:root {
-    --red: #F94144;
-    --orangered: #F3722C;
-    --orangeyellow: #F8961E;
-    --mango: #F9844A;
-    --yellow: #F9C74F;
-    --pistach: #90BE6D;
-    --green: #43AA8B;
-    --cadetblue: #4D908E;
-    --queenblue: #577590;
-    --lightblue: #71d2fc;
-    --blue: #277DA1;
-    --white: #f1f1f1;
-    --black: #181818;
-    --grey: #d3d3d3;
-    --charcoal: #414141;
-    --charcoal-accent-red: 65;
-    --charcoal-accent-green: 65;
-    --charcoal-accent-blue: 65;
+/*
+ * Admin surface (STYLE_GUIDE.md §4.2): a sidebar dashboard. Tokens and the
+ * shared parts (buttons, fields, switches, messages, badges) are in theme.css.
+ *
+ * The page scripts build their forms out of .form-group blocks; this sheet
+ * lays them out as a responsive grid inside one card per page, with <hr>
+ * between topics and <h3> as section titles.
+ */
+
+/* ============================================================================
+ * Layout
+ * ========================================================================== */
+
+.admin-app {
+    display: grid;
+    grid-template-columns: 264px minmax(0, 1fr);
+    min-height: 100vh;
+    min-height: 100dvh;
 }
 
-html {
-    height: 100%;
-}
+/* --- Sidebar --- */
 
-body {
-    margin: 0;
-    box-sizing: border-box;
-    padding: 0;
+.sidebar {
+    position: sticky;
     top: 0;
-    font-family: 'Roboto', sans-serif;
-    font-weight: normal;
     display: flex;
     flex-direction: column;
-    flex-wrap: nowrap;
-    align-content: center;
-    justify-content: space-between;
-    align-items: center;
-    background-color: var(--pistach);
-    height: 100%;
+    gap: 18px;
+    height: 100vh;
+    height: 100dvh;
+    padding: 18px 14px;
+    border-right: 1px solid var(--line);
+    background: var(--surface);
+    overflow-y: auto;
 }
 
-.content {
-    margin: 1em 0.5em;
-    width: 90%;
-    padding: 0.5em;
-    border-radius: 0.5em;
-    box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.2), 0 1px 1px 0 rgba(0, 0, 0, 0.19);
-    color: var(--white);
-    border: var(--yellow) 0.25em solid; 
-    background-color: rgba(var(--charcoal-accent-red), var(--charcoal-accent-green), var(--charcoal-accent-blue), 0.75);
-    box-sizing: inherit;
-}
-
-.container {
-    display: inline-block;
-    margin: auto;
+.sidebar-brand {
     display: flex;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    align-content: center;
-    justify-content: center;
-    align-items: flex-start;
-    font-size: 1em;
-    overflow-x:auto;
-    box-sizing: inherit;
+    align-items: center;
+    gap: 11px;
+    padding: 4px 8px 8px;
+    color: var(--text);
+    text-decoration: none;
 }
 
-.sub_container {
-    display: inline-block;
+.sidebar-brand img {
+    flex: none;
+    border-radius: 10px;
+}
+
+.sidebar-brand-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.2;
+}
+
+.sidebar-brand-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: var(--font-display);
+    font-weight: 750;
+    font-size: 1.08rem;
+    letter-spacing: -0.01em;
+}
+
+.sidebar-brand-sub {
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.sidebar-nav-bottom {
+    margin-top: auto;
+}
+
+.sidebar-label {
+    margin: 0 0 6px;
+    padding: 0 10px;
+    color: var(--faint);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.nav-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 11px;
     width: 100%;
-    width: -webkit-fill-available;
-    width: -moz-available;
+    padding: 9px 10px;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: none;
+    color: var(--muted);
+    font: inherit;
+    font-weight: 550;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
 }
 
-form {
+.nav-link svg {
+    width: 18px;
+    height: 18px;
+    flex: none;
+}
+
+.nav-link:hover {
+    background: var(--surface-2);
+    color: var(--text);
+}
+
+.nav-link[aria-current="page"] {
+    background: var(--tint-accent);
+    color: var(--text);
+}
+
+.nav-link[aria-current="page"] svg {
+    color: var(--accent-text);
+}
+
+.nav-link[aria-current="page"]::before {
+    content: "";
+    position: absolute;
+    left: -14px;
+    top: 8px;
+    bottom: 8px;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: var(--accent);
+}
+
+.sidebar-foot {
+    padding: 10px 10px 0;
+    border-top: 1px solid var(--line);
+    font-size: 0.8rem;
+}
+
+.footer-link {
+    color: var(--faint);
+    text-decoration: none;
+}
+
+.footer-link:hover {
+    color: var(--text);
+}
+
+.sidebar-scrim {
+    display: none;
+}
+
+/* --- Main --- */
+
+.admin-main {
     display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-content: flex-start;
-    justify-content: center;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
     align-items: center;
+    gap: 14px;
+    padding: 18px clamp(16px, 3vw, 36px);
+    border-bottom: 1px solid var(--line);
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+}
+
+.topbar-menu {
+    display: none;
+}
+
+.topbar-menu svg {
+    width: 20px;
+    height: 20px;
+}
+
+.topbar-titles {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.page-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 750;
+    font-size: 1.55rem;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+}
+
+.page-desc {
+    margin: 2px 0 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.page {
+    flex: 1 0 auto;
+    padding: clamp(16px, 3vw, 32px) clamp(16px, 3vw, 36px) 48px;
+}
+
+/* ============================================================================
+ * Page body: one card of form fields (§5.4)
+ * ========================================================================== */
+
+.page-body {
+    max-width: 1180px;
+}
+
+.page-body:not(:has(.dash)) {
+    padding: clamp(16px, 2.4vw, 28px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+}
+
+/* Every container of .form-group blocks lays them out in a wrapping row. */
+.page-body,
+.page-body form,
+.page-body > div:not(.dash):not(.modal):not(.auth-head),
+.form_block,
+.form_shown,
+#wrapped-static,
+#wrapped-dynamic,
+#mfa_section {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 6px 20px;
+}
+
+.page-body form,
+.page-body > div:not(.dash):not(.modal):not(.auth-head) {
+    flex: 1 1 100%;
 }
 
 .form-group {
-    display: inline-block;
-    padding: 0.5em 1em;
-    box-sizing: border-box;
-    max-width: 100%;
+    display: block;
+    flex: 1 1 250px;
+    min-width: 0;
+    max-width: 420px;
+    padding: 8px 0;
 }
 
+.form-group.newline,
 .newline {
-    display: block;
-    width: 100%;
-    text-align: center;
+    flex-basis: 100%;
+    max-width: none;
 }
 
 /* Ends a row of inline fields without adding space. */
@@ -101,409 +269,151 @@ form {
     height: 0;
 }
 
-/* Collapsible group (§5.8): fully closed until its button opens it. */
-.form_hidden {
-    max-height: 0;
-    overflow: hidden;
-    opacity: 0;
-    visibility: hidden; /* keeps the closed fields out of the tab order */
-    transition: 1s;
-    display: flex;
-    flex-direction: column;
-    flex-wrap: nowrap;
-    align-content: center;
-    justify-content: flex-start;
-    align-items: center;
-}
-
-.form_shown {
-    max-height: none;
-    overflow: visible;
-    opacity: 1;
-    transition: 1s;
-    display: flex;
-    flex-direction: column;
-    flex-wrap: wrap;
-    align-content: flex-start;
-    justify-content: flex-start;
-    align-items: center
-}
-
-.form_block {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-content: flex-start;
-    justify-content: center;
-    align-items: flex-start;
-    margin: 0.5em;
-    border-radius: 0.5em;
-    width: auto;
-    max-width: 100%;
-    box-sizing: border-box;
-    background-color: var(--queenblue);
-}
-
-.form_block-plural {
-    background-color: var(--queenblue);
-}
-
-.form_block-singular {
-    background-color: var(--blue);
-}
-
-.form_block-none {
-    background-color: var(--cadetblue);
-}
-
 label {
     display: block;
-    margin: 0.25em 0;
-    text-align: center;
+    margin: 0 0 6px;
+    color: var(--text-2);
+    font-size: 0.88rem;
+    font-weight: 600;
     cursor: pointer;
 }
 
-textarea {
-    overflow-x: hidden;
-    resize: vertical;
-    min-height: 2em;
-    font-family: 'Roboto', sans-serif !important;
-}
-
-textarea.textarea-tall {
-    min-height: 5em;
-}
-
-.form-control {
-    font-size: 1.1em;
-    padding: 0.5em 0.75em;
-    display: inline-block;
-    box-sizing: border-box;
-    text-align: center;
-    border-radius: 0.25em;
-    border: none;
-    width: 18em;
-    max-width: 100%;
-    margin: auto;
-    background-color: var(--white);
-    color: var(--black);
-}
-
-input[type="text"] {
-    font-size: 1.1em;
-    width: 18em;
-}
-
-/* Selects and date pickers look like the other fields (§5.4). */
-select.form-control, input[type="datetime-local"].form-control {
-    font-family: 'Roboto', sans-serif;
-    font-size: 1.1em;
-    width: 18em;
-}
-
-.btn {
-    background-color: var(--yellow);
-    border: none;
-    cursor: pointer;
-    display: flex;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    align-content: center;
-    justify-content: center;
-    align-items: center;
-    margin: auto;
-}
-
-.btn_logo {
-    width: 1em;
-    height: 1em;
-    margin: 0;
-    padding: 0 0.5em 0 0;
-}
-
-input[type="checkbox" i] {
-    transform: scale(1.5);
-    cursor: pointer;
-    width: auto;
-    box-sizing: content-box;
+/* Checkbox labels put the switch under the text; drop the <br> gap. */
+label br {
+    content: "";
     display: block;
-    margin-top: 0.5em;
-    accent-color: var(--yellow);
-}
-
-h1 {
-    margin: 0.25em 0.12em;
-    text-align: center;
-    font-size: 3em;
+    margin: 0;
 }
 
 h2 {
-    margin: 0.5em 0.25em;
-    text-align: center;
+    margin: 0 0 6px;
+    font-family: var(--font-display);
+    font-weight: 750;
+    font-size: 1.35rem;
+    letter-spacing: -0.015em;
 }
 
 h3 {
-    font-size: 1.5em;
-    margin: 0.5em 0;
-}
-
-/* Button label (STYLE_GUIDE.md §5.2) and a line of explanation in a form. */
-.btn-label, .form-note {
-    font-size: 1.25em;
-}
-
-.btn-label {
-    color: var(--black);
+    margin: 4px 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.12rem;
+    letter-spacing: -0.01em;
 }
 
 hr {
-    display: block;
     width: 100%;
-    margin: 2em 0;
+    height: 0;
+    margin: 6px 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+}
+
+.form-note {
+    color: var(--muted);
+    font-size: 0.93rem;
+}
+
+p {
+    margin: 0.4em 0;
 }
 
 a {
-    text-align: center;
-    color: inherit;
-    text-decoration: underline;
+    color: var(--accent-text);
 }
 
+/* Info box (§5.5): a tinted note above the setting it is about. */
 .warning {
-    padding: 1em;
-    margin: auto;
-    background-color: var(--lightblue);
-    border: 2px solid var(--blue);
-    border-radius: 0.5em;
-    color: var(--black);
-    font-size: 1em;
-    max-width: 25em;
-    text-align: center;
+    max-width: 62em;
+    padding: 11px 14px;
+    border-radius: var(--radius-sm);
+    background: var(--tint-info);
+    box-shadow: inset 3px 0 0 var(--info);
+    color: var(--text);
+    font-size: 0.92rem;
+    line-height: 1.45;
 }
-
-.footer {
-    text-align: center;
-    background: none;
-    box-shadow: none;
-    height: fit-content;
-    margin: 2em 0.5em;
-    width: 90%;
-    padding: 0.5em;
-    border-radius: 0.5em;
-    color: var(--white);
-}
-
-.user-active-true, .user-active-false {
-    white-space: nowrap;
-}
-
-.user-active-true {
-    background-color: var(--green);
-    border-radius: 0.25em;
-    width: min-content;
-    padding: 0.15em 0.5em;
-    margin: auto;
-}
-
-.user-active-false {
-    background-color: var(--red);
-    border-radius: 0.25em;
-    width: min-content;
-    padding: 0.15em 0.5em;
-    margin: auto;
-}
-
-.tautulli-server-badge {
-    background-color: var(--yellow);
-    border-radius: 0.25em;
-    width: min-content;
-    padding: 0.15em 0.5em;
-    color: var(--black);
-    white-space: nowrap;
-    margin: 0.5em auto;
-    overflow: hidden;
-}
-
-/* The Modal (background) */
-.modal {
-    display: block; /* Starts with the hidden attribute (§10) */
-    position: fixed; /* Stay in place */
-    z-index: 10; /* Above sticky table headers */
-    left: 0;
-    top: 0;
-    width: 100%; /* Full width */
-    height: 100%; /* Full height */
-    overflow: auto; /* Enable scroll if needed */
-    background-color: rgb(0,0,0); /* Fallback color */
-    background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
-}
-
-/* Modal Content/Box */
-.modal-content {
-    max-width: 30em;
-    background-color: var(--charcoal);
-    margin: 15% auto; /* 15% from the top and centered */
-    padding: 20px;
-    border: 0.1em solid var(--yellow);
-    width: 80%; /* Could be more or less, depending on screen size */
-    border-radius: 0.25em;
-}
-
-/* The Close Button */
-.close {
-    background: none;
-    border: none;
-    padding: 0;
-    cursor: pointer;
-    color: var(--grey);
-    float: right;
-    font-size: 28px;
-    font-weight: bold;
-}
-
-.close:hover,
-.close:focus {
-    color: var(--white);
-    text-decoration: none;
-    cursor: pointer;
-} 
 
 .admin-button-group {
     display: flex;
-    flex-direction: row;
     flex-wrap: wrap;
-    gap: 0.5em;
-    align-content: center;
-    justify-content: center;
+    gap: 10px;
     align-items: center;
 }
 
-.admin-button-group > .btn {
-    margin: 0;
+.admin-button-group > .form-group {
+    flex: 0 0 auto;
+    padding: 0;
 }
+
+/* Collapsible group (§5.8): closed until its button opens it. */
+.form_hidden {
+    display: none !important;
+}
+
+.form_shown {
+    flex-basis: 100%;
+}
+
+/* Customization groups: the colour bar tells the case. */
+.form_block {
+    flex-basis: 100%;
+    padding: 6px 16px 10px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface-2);
+    box-shadow: inset 3px 0 0 var(--story-violet);
+}
+
+.form_block .form-control {
+    background: var(--surface);
+}
+
+.form_block-plural { box-shadow: inset 3px 0 0 var(--story-violet); }
+.form_block-singular { box-shadow: inset 3px 0 0 var(--info); }
+.form_block-none { box-shadow: inset 3px 0 0 var(--faint); }
 
 .dynamic-enabled, .static-enabled {
     display: flex;
 }
 
 .dynamic-disabled, .static-disabled {
-    display: none;
-}
-.footer-elements {
-    width: fit-content;
-    height: fit-content;
-    margin: auto;
-    text-align: center;
-    background-color: rgba(var(--charcoal-accent-red), var(--charcoal-accent-green), var(--charcoal-accent-blue), 0.75);
-    padding: 0.5em;
-    color: var(--white);
-    border: var(--yellow) 0.12em solid;
-    border-radius: 0.5em;
-}
-
-/* --- Components shared with wrapped.css (STYLE_GUIDE.md §5) --------------- */
-
-[hidden] {
     display: none !important;
 }
 
-.btn:disabled {
-    opacity: 0.5;
-    cursor: default;
-}
-
-/* Result button (§5.2): neutral while idle, then green or red. */
-.btn.btn-neutral {
-    background-color: var(--grey);
-}
-
-.btn.btn-success {
-    background-color: var(--green);
-}
-
-.btn.btn-failure {
-    background-color: var(--red);
-}
-
-/* Icon-only button (§5.2): yellow square in table rows. */
-.icon-btn {
-    background-color: var(--yellow);
-    border: none;
-    border-radius: 0.25em;
-    width: 2em;
-    height: 2em;
-    padding: 0.25em;
-    margin: auto;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    box-sizing: border-box;
-}
-
-.icon-btn img {
-    width: 100%;
-    height: 100%;
-}
-
-/* Result next to a form (§7). Hidden while empty. */
-.form-message {
-    display: inline-block;
-    max-width: 25em;
-    margin: 0.5em auto;
-    padding: 0.5em 0.75em;
-    border-radius: 0.25em;
-    background-color: var(--white);
-    color: var(--black);
-    font-size: 1rem;
-    text-align: center;
-}
-
-.form-message:empty {
-    display: none;
-}
-
-.form-message-error {
-    border-left: 0.3em solid var(--red);
-}
-
-.form-message-success {
-    border-left: 0.3em solid var(--green);
-}
-
-/* Loading spinner (§5.11). */
-.spinner {
-    border-radius: 1.5em;
-    background-color: var(--white);
-    padding: 1em;
-    width: 4em;
-    height: 4em;
-}
-
-/* Footer links (§5.12). */
-.footer-link {
-    color: var(--white);
-    font-weight: normal;
-    font-size: 0.75em;
-    text-decoration: none;
-}
-
 .caching-desc {
-    max-width: 40em;
-    margin: 0 auto;
+    max-width: 48em;
+    color: var(--text-2);
+}
+
+.mfa-qr {
+    display: block;
+    width: 200px;
+    height: 200px;
+    padding: 10px;
+    border-radius: var(--radius);
+    background: #fff;
 }
 
 .mfa-secret {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 6px 10px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
     word-break: break-all;
 }
 
-/* --- Tables (§5.6) -------------------------------------------------------- */
+/* ============================================================================
+ * Tables (§5.6)
+ * ========================================================================== */
 
 .table-scroll {
-    padding: 0;
-    margin: 1em;
-    border: 1px solid var(--yellow);
-    width: auto;
-    max-height: 15em;
+    width: 100%;
+    max-height: 22em;
+    margin: 6px 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
     overflow: auto;
 }
 
@@ -514,89 +424,450 @@ a {
 .data-table {
     width: 100%;
     border-spacing: 0;
+    font-size: 0.9rem;
 }
 
-.data-table th, .data-table td {
-    padding: 0.25em;
-    border: 1px solid var(--yellow);
-    background-color: var(--charcoal);
-    color: var(--white);
+.data-table th,
+.data-table td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--text);
 }
 
 .data-table th {
-    text-align: center;
     position: sticky;
     top: 0;
     z-index: 1;
+    background: var(--surface-2);
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-align: left;
+    text-transform: uppercase;
 }
 
 .data-table td {
     text-align: right;
+    font-variant-numeric: tabular-nums;
 }
 
-/* Text columns read left to right (§5.6). */
+.data-table tr:last-child td {
+    border-bottom: 0;
+}
+
+.data-table tbody tr:hover td {
+    background: var(--surface-2);
+}
+
 .data-table td.cell-text {
     text-align: left;
 }
 
-.data-table-centered td {
+.data-table-centered td,
+.data-table-centered th {
     text-align: center;
 }
 
 .data-table input[type="checkbox" i] {
-    margin: auto;
+    margin: 0 auto;
 }
 
-.log-table th:nth-child(1), .log-table th:nth-child(2) {
-    width: 15%;
+.data-table .icon-btn {
+    margin: 0 auto;
 }
 
-.log-table th:nth-child(3) {
-    width: 70%;
-}
+.log-table th:nth-child(1), .log-table th:nth-child(2) { width: 15%; }
+.log-table th:nth-child(3) { width: 70%; }
+.cacher-table th:nth-child(1) { width: 25%; }
+.cacher-table th:nth-child(2) { width: 75%; }
 
-.cacher-table th:nth-child(1) {
-    width: 25%;
-}
-
-.cacher-table th:nth-child(2) {
-    width: 75%;
-}
-
-.users-table td, .users-table th {
-    padding: 0.5em;
+.users-table td,
+.users-table th {
     white-space: nowrap;
 }
 
-.cache-line-error {
-    color: var(--black);
-    background-color: var(--white) !important;
-    box-shadow: inset 0.3em 0 0 var(--red);
+.cache-line-error td,
+td.cache-line-error {
+    box-shadow: inset 3px 0 0 var(--bad);
+    background: var(--tint-bad) !important;
 }
 
-.cache-line-success {
-    color: var(--black);
-    background-color: var(--white) !important;
-    box-shadow: inset 0.3em 0 0 var(--green);
+.cache-line-success td,
+td.cache-line-success {
+    box-shadow: inset 3px 0 0 var(--ok);
+    background: var(--tint-ok) !important;
 }
 
-/* --- Reduced motion (§8) -------------------------------------------------- */
+/* ============================================================================
+ * Modal (§5.8)
+ * ========================================================================== */
 
-@media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        transition-duration: 0s !important;
-        animation-duration: 0s !important;
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    background: var(--scrim);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+    overflow: auto;
+}
+
+.modal-content {
+    width: min(560px, 100%);
+    max-height: 90vh;
+    overflow: auto;
+    padding: 20px 22px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+.close {
+    float: right;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--surface-2);
+    color: var(--muted);
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.close:hover {
+    color: var(--text);
+    background: var(--surface-3);
+}
+
+/* ============================================================================
+ * Overview (dashboard)
+ * ========================================================================== */
+
+.dash {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.card {
+    padding: 20px 22px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+}
+
+.card-title {
+    margin: 0 0 12px;
+}
+
+.dash-hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    background:
+        radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--story-violet) 26%, transparent), transparent 55%),
+        var(--surface);
+}
+
+.dash-kicker {
+    margin: 0 0 8px;
+}
+
+.dash-title {
+    margin: 0;
+    font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+}
+
+.dash-sub {
+    margin: 4px 0 0;
+    color: var(--muted);
+}
+
+.dash-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.section-title {
+    margin: 10px 0 0;
+}
+
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+}
+
+.stat-tile {
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+
+.stat-label {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.stat-value {
+    margin: 6px 0 0;
+    font-family: var(--font-display);
+    font-weight: 750;
+    font-size: 1.2rem;
+    letter-spacing: -0.01em;
+}
+
+.stat-note {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: 0.84rem;
+}
+
+.tile-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 12px;
+}
+
+.page-tile {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    width: 100%;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.15s, transform 0.15s, background-color 0.15s;
+}
+
+.page-tile:hover:not(:disabled) {
+    border-color: var(--line-2);
+    background: var(--surface-2);
+    transform: translateY(-1px);
+}
+
+.page-tile:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.page-tile.btn-needs-setup {
+    border-color: color-mix(in srgb, var(--bad) 60%, var(--line));
+}
+
+.page-tile-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--tint-accent);
+}
+
+.page-tile-icon img {
+    width: 20px;
+    height: 20px;
+    filter: var(--icon-filter);
+    opacity: 0.9;
+}
+
+.page-tile-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.page-tile-title {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-weight: 700;
+}
+
+.page-tile-desc {
+    color: var(--muted);
+    font-size: 0.88rem;
+}
+
+.checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.checklist-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface-2);
+}
+
+.checklist-mark {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--line-2);
+    border-radius: 50%;
+}
+
+.checklist-item.is-done .checklist-mark {
+    border-color: var(--ok);
+    background: var(--ok);
+    box-shadow: inset 0 0 0 4px var(--surface-2);
+}
+
+.checklist-text {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.checklist-text span {
+    color: var(--muted);
+    font-size: 0.88rem;
+}
+
+/* ============================================================================
+ * Sign-in and first run: no sidebar, one centred card
+ * ========================================================================== */
+
+body.admin-auth .admin-app {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+body.admin-auth .sidebar,
+body.admin-auth .topbar,
+body.admin-auth .sidebar-scrim {
+    display: none;
+}
+
+body.admin-auth .page {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background:
+        radial-gradient(50% 50% at 20% 10%, color-mix(in srgb, var(--story-violet) 22%, transparent), transparent 70%),
+        radial-gradient(40% 40% at 90% 90%, color-mix(in srgb, var(--story-tomato) 14%, transparent), transparent 70%);
+}
+
+body.admin-auth .page-body {
+    width: min(420px, 100%);
+    box-shadow: var(--shadow);
+}
+
+body.admin-auth .page-body .form-group {
+    max-width: none;
+    flex-basis: 100%;
+}
+
+body.admin-auth .page-body .btn {
+    width: 100%;
+}
+
+.auth-head {
+    flex-basis: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+    text-align: center;
+}
+
+.auth-head img {
+    border-radius: 14px;
+    margin-bottom: 6px;
+}
+
+.auth-head h2 {
+    margin: 0;
+}
+
+.auth-head .form-note {
+    margin: 0;
+}
+
+/* ============================================================================
+ * Narrow screens: the sidebar slides in
+ * ========================================================================== */
+
+@media (max-width: 900px) {
+    .admin-app {
+        grid-template-columns: minmax(0, 1fr);
     }
-}
 
-/* Menu button for a settings page that still needs to be filled in (§5.2). */
-.btn.btn-needs-setup {
-    border: 0.15em dashed var(--red);
-}
+    .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        z-index: 30;
+        width: 280px;
+        max-width: 86vw;
+        transform: translateX(-102%);
+        transition: transform 0.22s ease;
+        box-shadow: var(--shadow);
+    }
 
-.mfa-qr {
-    display: block;
-    margin: 0 auto;
-    width: 200px;
-    height: 200px;
+    body.sidebar-open .sidebar {
+        transform: none;
+    }
+
+    body.sidebar-open .sidebar-scrim {
+        position: fixed;
+        inset: 0;
+        z-index: 25;
+        display: block;
+        background: var(--scrim);
+    }
+
+    .topbar-menu {
+        display: inline-grid;
+    }
+
+    .page-desc {
+        display: none;
+    }
+
+    .form-group {
+        max-width: none;
+    }
 }

@@ -1,0 +1,661 @@
+/*
+ * Wrapperr shared theme (STYLE_GUIDE.md §2–§5).
+ *
+ * Loaded first on every page, before the surface stylesheet (wrapped.css or
+ * admin.css). It holds the fonts, the colour tokens for dark (default) and
+ * light mode, and the parts both surfaces share: buttons, fields, switches,
+ * form messages, badges, the share-link box, the theme toggle and the spinner.
+ *
+ * Theme: html[data-theme="dark" | "light"] is set by theme.js before the page
+ * paints. Without it (JS off) the system preference decides.
+ */
+
+/* --- Fonts (self-hosted, SIL OFL; see assets/fonts/LICENSE-*) ------------ */
+
+@font-face {
+    font-family: "Bricolage Grotesque";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 200 800;
+    src: url(../fonts/bricolage-grotesque-latin-wght-normal.woff2) format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: "Bricolage Grotesque";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 200 800;
+    src: url(../fonts/bricolage-grotesque-latin-ext-wght-normal.woff2) format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 100 900;
+    src: url(../fonts/inter-latin-wght-normal.woff2) format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 100 900;
+    src: url(../fonts/inter-latin-ext-wght-normal.woff2) format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* --- Tokens ---------------------------------------------------------------- */
+
+:root {
+    /* Type */
+    --font-display: "Bricolage Grotesque", "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-ui: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    /* Shape */
+    --radius-sm: 10px;
+    --radius: 14px;
+    --radius-lg: 20px;
+    --radius-xl: 28px;
+    --radius-pill: 999px;
+
+    /* Brand (same in both modes) */
+    --accent: #F9C74F;
+    --accent-strong: #F5B021;
+    --on-accent: #1A1300;
+
+    /* Story palettes (§2.3). Fixed in both modes: a slide is a poster. */
+    --story-violet: #5B2BE0;
+    --story-tomato: #FF4632;
+    --story-sun: #FFC72C;
+    --story-lime: #C6F432;
+    --story-blue: #2D46B9;
+    --story-pink: #FF5FA2;
+    --story-aqua: #1ED3C5;
+    --story-night: #121318;
+
+    /* Dark mode (default) */
+    --bg: #0E1015;
+    --surface: #161A22;
+    --surface-2: #1D222C;
+    --surface-3: #262C38;
+    --line: #2A303C;
+    --line-2: #3A4252;
+    --text: #EEF1F6;
+    --text-2: #C9CFDB;
+    --muted: #98A1B2;
+    --faint: #687183;
+    --accent-text: #F9C74F;
+    --ok: #3ECF8E;
+    --bad: #FF6161;
+    --info: #6AA8FF;
+    --tint-accent: rgba(249, 199, 79, 0.14);
+    --tint-ok: rgba(62, 207, 142, 0.14);
+    --tint-bad: rgba(255, 97, 97, 0.14);
+    --tint-info: rgba(106, 168, 255, 0.14);
+    --scrim: rgba(4, 6, 12, 0.66);
+    --shadow: 0 18px 50px rgba(3, 6, 14, 0.55);
+    --shadow-sm: 0 2px 10px rgba(3, 6, 14, 0.35);
+    --icon-filter: invert(1);
+    color-scheme: dark;
+}
+
+/* Light mode: chosen in the toggle, or the system default without a choice. */
+:root[data-theme="light"] {
+    --bg: #F4F5F8;
+    --surface: #FFFFFF;
+    --surface-2: #F0F2F6;
+    --surface-3: #E5E8EF;
+    --line: #DDE1E8;
+    --line-2: #C8CEDA;
+    --text: #151922;
+    --text-2: #2B3140;
+    --muted: #5D6676;
+    --faint: #8A93A3;
+    --accent-text: #8A5A00;
+    --ok: #11855A;
+    --bad: #D1242F;
+    --info: #2263C9;
+    --tint-accent: rgba(249, 199, 79, 0.22);
+    --tint-ok: rgba(17, 133, 90, 0.11);
+    --tint-bad: rgba(209, 36, 47, 0.10);
+    --tint-info: rgba(34, 99, 201, 0.10);
+    --scrim: rgba(21, 25, 34, 0.40);
+    --shadow: 0 18px 50px rgba(23, 32, 51, 0.16);
+    --shadow-sm: 0 2px 10px rgba(23, 32, 51, 0.08);
+    --icon-filter: none;
+    color-scheme: light;
+}
+
+@media (prefers-color-scheme: light) {
+    :root:not([data-theme]) {
+        --bg: #F4F5F8;
+        --surface: #FFFFFF;
+        --surface-2: #F0F2F6;
+        --surface-3: #E5E8EF;
+        --line: #DDE1E8;
+        --line-2: #C8CEDA;
+        --text: #151922;
+        --text-2: #2B3140;
+        --muted: #5D6676;
+        --faint: #8A93A3;
+        --accent-text: #8A5A00;
+        --ok: #11855A;
+        --bad: #D1242F;
+        --info: #2263C9;
+        --tint-accent: rgba(249, 199, 79, 0.22);
+        --tint-ok: rgba(17, 133, 90, 0.11);
+        --tint-bad: rgba(209, 36, 47, 0.10);
+        --tint-info: rgba(34, 99, 201, 0.10);
+        --scrim: rgba(21, 25, 34, 0.40);
+        --shadow: 0 18px 50px rgba(23, 32, 51, 0.16);
+        --shadow-sm: 0 2px 10px rgba(23, 32, 51, 0.08);
+        --icon-filter: none;
+        color-scheme: light;
+    }
+}
+
+/* --- Base ------------------------------------------------------------------ */
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-ui);
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Elements that start hidden stay hidden whatever their display rule (§10). */
+[hidden] {
+    display: none !important;
+}
+
+a {
+    color: var(--accent-text);
+}
+
+b, strong {
+    font-weight: 650;
+}
+
+code, .mono {
+    font-family: var(--font-mono);
+    font-size: 0.92em;
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+::selection {
+    background: var(--accent);
+    color: var(--on-accent);
+}
+
+/* --- Fields (§5.4) --------------------------------------------------------- */
+
+.form-control {
+    display: block;
+    width: 100%;
+    min-height: 42px;
+    padding: 0.6em 0.85em;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    color: var(--text);
+    font: inherit;
+    line-height: 1.3;
+    font-weight: 400;
+    transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
+}
+
+input.form-control::placeholder,
+textarea.form-control::placeholder {
+    color: var(--faint);
+}
+
+input.form-control:focus,
+select.form-control:focus,
+textarea.form-control:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--tint-accent);
+}
+
+select.form-control {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 2.4em;
+    background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+    background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%;
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+}
+
+textarea.form-control {
+    min-height: 4.5em;
+    resize: vertical;
+}
+
+textarea.form-control.textarea-tall {
+    min-height: 8em;
+}
+
+/* Checkbox as a switch (§5.4). Works with or without the form-control class. */
+input[type="checkbox" i] {
+    appearance: none;
+    -webkit-appearance: none;
+    position: relative;
+    display: inline-block;
+    flex: none;
+    width: 44px;
+    height: 26px;
+    min-height: 0;
+    margin: 0.35em 0 0;
+    padding: 0;
+    border: 1px solid var(--line-2);
+    border-radius: var(--radius-pill);
+    background: var(--surface-3);
+    cursor: pointer;
+    vertical-align: middle;
+    transition: background-color 0.18s, border-color 0.18s;
+}
+
+input[type="checkbox" i]::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--muted);
+    transition: transform 0.18s, background-color 0.18s;
+}
+
+input[type="checkbox" i]:checked {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+input[type="checkbox" i]:checked::after {
+    transform: translateX(18px);
+    background: var(--on-accent);
+}
+
+input[type="checkbox" i]:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+/* --- Buttons (§5.2) -------------------------------------------------------- */
+
+/* buttonHtml() output: <button class="form-control btn"><img class="btn_logo"><span class="btn-label"> */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    min-height: 42px;
+    padding: 0.55em 1.15em;
+    border: 1px solid transparent;
+    width: auto;
+    border-radius: var(--radius-pill);
+    background: var(--accent);
+    color: var(--on-accent);
+    font: inherit;
+    font-weight: 650;
+    line-height: 1.2;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.15s, border-color 0.15s, transform 0.1s, opacity 0.15s;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.btn:hover {
+    background: var(--accent-strong);
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+.btn:disabled {
+    opacity: 0.45;
+    cursor: default;
+    transform: none;
+}
+
+.btn_logo {
+    width: 1.05em;
+    height: 1.05em;
+    flex: none;
+}
+
+.btn-label {
+    color: inherit;
+}
+
+/* Secondary: quiet surface button. Icons are black glyphs, so they are
+   inverted in dark mode. The "Custom text" toggles of the customization page
+   use it too. */
+.btn.btn-secondary,
+.btn[data-action="toggle_hidden_form"] {
+    background: var(--surface-2);
+    border-color: var(--line);
+    color: var(--text);
+    font-weight: 550;
+}
+
+.btn.btn-secondary:hover,
+.btn[data-action="toggle_hidden_form"]:hover {
+    background: var(--surface-3);
+    border-color: var(--line-2);
+}
+
+.btn.btn-secondary .btn_logo,
+.btn[data-action="toggle_hidden_form"] .btn_logo {
+    filter: var(--icon-filter);
+}
+
+/* Result button (§5.2): neutral while idle, then green or red. */
+.btn.btn-neutral {
+    background: var(--surface-2);
+    border-color: var(--line);
+    color: var(--text);
+}
+
+.btn.btn-neutral .btn_logo {
+    filter: var(--icon-filter);
+}
+
+.btn.btn-success {
+    background: var(--ok);
+    color: #04140C;
+}
+
+.btn.btn-failure {
+    background: var(--bad);
+    color: #1E0303;
+}
+
+/* Admin menu entry that still needs to be filled in. */
+.btn.btn-needs-setup {
+    box-shadow: 0 0 0 2px var(--bad);
+}
+
+/* Compact variant (sort toggles). */
+.btn.btn-compact {
+    min-height: 32px;
+    padding: 0.3em 0.85em;
+    font-size: 0.86em;
+}
+
+/* Icon-only button (§5.2). title doubles as the aria-label. */
+.icon-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    flex: none;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    color: var(--text);
+    cursor: pointer;
+    transition: background-color 0.15s, border-color 0.15s;
+}
+
+.icon-btn:hover {
+    background: var(--surface-3);
+    border-color: var(--line-2);
+}
+
+.icon-btn img {
+    width: 18px;
+    height: 18px;
+    filter: var(--icon-filter);
+}
+
+/* --- Form message (§5.5) --------------------------------------------------- */
+
+.form-message {
+    display: block;
+    max-width: 36em;
+    margin: 0.5em 0;
+    padding: 0.6em 0.9em;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 0.93rem;
+    text-align: left;
+}
+
+.form-message:empty {
+    display: none;
+}
+
+.form-message-error {
+    border-color: transparent;
+    background: var(--tint-bad);
+    color: var(--text);
+    box-shadow: inset 3px 0 0 var(--bad);
+}
+
+.form-message-success {
+    border-color: transparent;
+    background: var(--tint-ok);
+    color: var(--text);
+    box-shadow: inset 3px 0 0 var(--ok);
+}
+
+/* --- Badges (§5.7) --------------------------------------------------------- */
+
+.pill,
+.tautulli-server-badge,
+.user-active-true,
+.user-active-false {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    padding: 0.18em 0.7em;
+    border-radius: var(--radius-pill);
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+.tautulli-server-badge {
+    background: var(--tint-accent);
+    color: var(--accent-text);
+}
+
+.user-active-true,
+.pill-ok {
+    background: var(--tint-ok);
+    color: var(--ok);
+}
+
+.user-active-false,
+.pill-bad {
+    background: var(--tint-bad);
+    color: var(--bad);
+}
+
+.pill-muted {
+    background: var(--surface-3);
+    color: var(--muted);
+}
+
+.pill-info {
+    background: var(--tint-info);
+    color: var(--info);
+}
+
+.pill-accent {
+    background: var(--tint-accent);
+    color: var(--accent-text);
+}
+
+/* --- Share-link box (§5.13) ------------------------------------------------ */
+
+.share-link-heading {
+    margin: 0 0 0.4em;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.share-link-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 6px 6px 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface-2);
+}
+
+.share_wrapped_url {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--text-2);
+    user-select: all;
+}
+
+/* --- Theme toggle (§5.15) -------------------------------------------------- */
+
+.theme-toggle {
+    display: inline-flex;
+    padding: 3px;
+    gap: 2px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+}
+
+.theme-toggle button {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: none;
+    color: var(--muted);
+    cursor: pointer;
+}
+
+.theme-toggle button:hover {
+    color: var(--text);
+}
+
+.theme-toggle button[aria-pressed="true"] {
+    background: var(--surface-3);
+    color: var(--text);
+}
+
+.theme-toggle svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* --- Spinner (§5.11) ------------------------------------------------------- */
+
+.spinner {
+    display: inline-block;
+    width: 28px;
+    height: 28px;
+    border: 3px solid var(--line-2);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+/* Older markup used <img class="spinner" src="loading.gif">: keep it small. */
+img.spinner {
+    border: 0;
+    border-radius: 0;
+    animation: none;
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.spinner-block {
+    display: block;
+    margin: 1em auto;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* --- Toast (§7) ------------------------------------------------------------ */
+
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    z-index: 100;
+    max-width: 90vw;
+    padding: 10px 16px;
+    border-radius: var(--radius-sm);
+    background: var(--text);
+    color: var(--bg);
+    font-size: 0.92rem;
+    font-weight: 550;
+    box-shadow: var(--shadow);
+    opacity: 0;
+    transform: translate(-50%, 8px);
+    transition: opacity 0.2s, transform 0.2s;
+    pointer-events: none;
+}
+
+.toast.toast-shown {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+/* --- Reduced motion (§8) --------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition-duration: 0s !important;
+        animation-duration: 0s !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+
+    .spinner {
+        animation: spin 1.6s linear infinite !important;
+        animation-duration: 1.6s !important;
+        animation-iteration-count: infinite !important;
+    }
+}

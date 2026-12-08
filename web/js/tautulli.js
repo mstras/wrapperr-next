@@ -92,7 +92,7 @@ function loadAdminPage() {
     html += '</div>';
 
     html += '<div class="form-group newline">';
-    html += '<div class="warning">!<br>If you changed any server names you must clear the cache for Wrapperr to function.</div>';
+    html += '<div class="warning">If you changed any server names you must clear the cache for Wrapperr to function.</div>';
     html += '</div>';
 
     html += '<div class="form-group" title="Clear the cache now to include the newest settings.">';

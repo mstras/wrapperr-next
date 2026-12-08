@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"io"
 	"log"
+	"mime"
 	"net/http"
 	"net/url"
 	"os"
@@ -248,7 +249,9 @@ func initRouter(config models.WrapperrConfig) *gin.Engine {
 		}
 	}
 
-	// Static endpoint for different directories
+	// Static endpoint for different directories. The self-hosted fonts need
+	// their type registered: Go has no built-in entry for .woff2.
+	_ = mime.AddExtensionType(".woff2", "font/woff2")
 	router.Static(root+"/assets", "./web/assets")
 	router.Static(root+"/js", "./web/js")
 

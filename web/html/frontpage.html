@@ -1,203 +1,137 @@
 <!doctype html>
 <html lang="en">
-    <head>
-        <!-- Required meta tags -->
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#0E1015" />
 
-        <title>Wrapperr</title>
+    <title>Wrapperr</title>
 
-        <link rel="stylesheet" type="text/css" href="./assets/css/wrapped.css" />
-        <link rel="shortcut icon" href="./assets/img/favicons/favicon.ico" />
-        <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
-        <link rel="manifest" href="./manifest.json" />
-        <script src="./js/service-worker.js"></script>
-        <script src="./js/functions.js"></script>
-        <script src="./js/index.js"></script>
-        <script src="./js/get_stats.js"></script>
-        <script src="./js/get_functions.js"></script>
+    <script src="./js/theme.js"></script>
+    <link rel="stylesheet" type="text/css" href="./assets/css/theme.css" />
+    <link rel="stylesheet" type="text/css" href="./assets/css/wrapped.css" />
+    <link rel="preload" href="./assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="shortcut icon" href="./assets/img/favicons/favicon.ico" />
+    <link rel="icon" type="image/svg+xml" href="./assets/logos/mark.svg" />
+    <link rel="manifest" href="./manifest.json" />
+    <script src="./js/service-worker.js"></script>
+    <script src="./js/functions.js"></script>
+    <script src="./js/index.js"></script>
+    <script src="./js/get_stats.js"></script>
+    <script src="./js/story.js"></script>
+    <script src="./js/get_functions.js"></script>
+</head>
+<body id="body" class="front-page">
 
-    </head>
-<body id='body'>
-
-<div id="loading">
-    <img id="loading-image" class="spinner" src="./assets/loading.gif" alt="Loading..." />
-
-    <div class="form-group">
-        <div id="results_error_loading_screen">Loading...</div>
-    </div>
-
+<div id="loading" class="loading-screen">
+    <span class="spinner" aria-hidden="true"></span>
+    <div id="results_error_loading_screen" role="status">Loading...</div>
 </div>
 
-<div id="background_image"></div>
+<div id="background_image" hidden></div>
 
-<div class="snowflakes" aria-hidden="true" id="snowflakes2">
-    <div class="snowflake-2">
-        ❅
-    </div>
-    <div class="snowflake-2">
-        ❅
-    </div>
-    <div class="snowflake-2">
-        ❆
-    </div>
-    <div class="snowflake-2">
-        ❄
-    </div>
-    <div class="snowflake-2">
-        ❅
-    </div>
-    <div class="snowflake-2">
-        ❆
-    </div>
-    <div class="snowflake-2">
-        ❄
-    </div>
-    <div class="snowflake-2">
-        ❅
-    </div>
-    <div class="snowflake-2">
-        ❆
-    </div>
-    <div class="snowflake-2">
-        ❄
-    </div>
-
+<div class="snowflakes" aria-hidden="true" id="snowflakes2" hidden>
+    <div class="snowflake-2">❅</div><div class="snowflake-2">❅</div><div class="snowflake-2">❆</div><div class="snowflake-2">❄</div><div class="snowflake-2">❅</div>
+    <div class="snowflake-2">❆</div><div class="snowflake-2">❄</div><div class="snowflake-2">❅</div><div class="snowflake-2">❆</div><div class="snowflake-2">❄</div>
 </div>
 
-<div class="content_landing" id="login_content">
+<header class="front-header" id="front_header">
+    <a class="front-brand" href="./" aria-label="Wrapperr home">
+        <img src="./assets/logos/mark.svg" alt="" width="32" height="32">
+        <span class="front-brand-name">Wrapperr</span>
+    </a>
+    <div class="front-header-tools">
+        <div data-theme-toggle></div>
+        <a class="front-header-link" href="./admin">Admin</a>
+    </div>
+</header>
 
-    <div class="boks">
+<main class="front" id="login_content">
 
-        <div class="boks3">
+    <div class="front-blobs" aria-hidden="true"><i></i><i></i><i></i></div>
 
-            <div class="boks2 front-column front-column-top">
-                <a class="front-gift" href="./" aria-label="Wrapperr home"><img src="./assets/img/gift.svg" alt=""></a>
-            </div>
-        
-        </div>
-        
-        <div class="boks3" id="search_input">
+    <section class="front-grid" id="search_input">
 
-            <div class="boks2 front-column">
-
-                <div class="stats_tekst" id='intro_text'>
-                    <p id='wrapperr_front_page_title'>
-                    Did you get that thing from Spotify and wondered what your Plex statistics looked like?
-                    </p>
-                    <br><br>
-                    <p id='wrapperr_front_page_subtitle'>
-                    Well, have a look...
-                    </p>
-                </div>
-
-                <br>
-
-                <div class="status" id="stats">
-
-                    <h1 id='application_name'>Wrapperr</h1>
-
-                    <div class="search">
-
-                        <form id='plex_login_form' class='form' action="" method="post">
-
-                            <div class="form-group" id='plex_login_div'>
-                                <button class='form-control btn' name="plex_login_button" id="plex_login_button" data-action='pop_up_login' disabled>
-                                    <img src='./assets/external-link.svg' class='btn_logo' alt=''>
-                                    <span class='btn-label' id='plex_login_button_text' data-page-text='wrapperr_plex_sign_in'>Sign in using Plex</span>
-                                </button>
-                            </div>
-
-                        </form>
-
-                        <form id='search_wrapped_form' class='form' action="" method="post" hidden>
-
-                            <div class="form-group" id='search_wrapped_div'>
-                                <button class='form-control btn' name="search_wrapped_button" id="search_wrapped_button" data-action='search_wrapperr' disabled>
-                                    <img src='./assets/done.svg' class='btn_logo' alt=''>
-                                    <span class='btn-label' id='search_wrapped_button_text' data-page-text='wrapperr_unwrap'>Unwrap</span>
-                                </button>
-                            </div>
-
-                            <div class="form-group" id='sign_out_div' hidden>
-                                <button class='form-control btn' name="plex_signout_button" id="plex_signout_button" data-action='sign_out'>
-                                    <img src='./assets/close.svg' class='btn_logo' alt=''>
-                                    <span class='btn-label' id='plex_signout_button_text' data-page-text='wrapperr_sign_out'>Sign out</span>
-                                </button>
-                            </div>
-
-                        </form>
-
-
-                    </div>
-
-                    <img id="loading_icon" class="spinner" src="./assets/loading.gif" alt="Loading..." data-page-text-alt="wrapperr_loading">
-
-                    <div id="results">
-                    </div>
-                    
-                    <div class="form-group" id='results_error_div'>
-                        <div id="results_error" class="form-message"></div>
-                    </div>
-                    
-                    <div id="share_link_container"></div>
-
-                </div>
-
-            </div>
+        <div class="front-copy" id="intro_text">
+            <h2 class="front-title" id="wrapperr_front_page_title">Did you get that thing from Spotify and wondered what your Plex statistics looked like?</h2>
+            <p class="front-subtitle" id="wrapperr_front_page_subtitle">Well, have a look...</p>
         </div>
 
-        <div class="snowflakes" aria-hidden="true" id="snowflakes">
-            <div class="snowflake">
-                ❅
+        <div class="front-card" id="stats">
+
+            <div class="front-card-head">
+                <img class="front-gift" src="./assets/logos/mark.svg" alt="" width="44" height="44">
+                <h1 id="application_name">Wrapperr</h1>
             </div>
-            <div class="snowflake">
-                ❅
+
+            <div class="search">
+
+                <form id="plex_login_form" class="form" action="" method="post">
+                    <div class="form-group" id="plex_login_div">
+                        <button class="form-control btn btn-block" name="plex_login_button" id="plex_login_button" data-action="pop_up_login" disabled>
+                            <img src="./assets/external-link.svg" class="btn_logo" alt="">
+                            <span class="btn-label" id="plex_login_button_text" data-page-text="wrapperr_plex_sign_in">Sign in using Plex</span>
+                        </button>
+                    </div>
+                </form>
+
+                <form id="search_wrapped_form" class="form" action="" method="post" hidden>
+                    <div class="form-group" id="search_wrapped_div">
+                        <button class="form-control btn btn-block" name="search_wrapped_button" id="search_wrapped_button" data-action="search_wrapperr" disabled>
+                            <img src="./assets/done.svg" class="btn_logo" alt="">
+                            <span class="btn-label" id="search_wrapped_button_text" data-page-text="wrapperr_unwrap">Unwrap</span>
+                        </button>
+                    </div>
+                    <div class="form-group" id="sign_out_div" hidden>
+                        <button class="form-control btn btn-secondary btn-block" name="plex_signout_button" id="plex_signout_button" data-action="sign_out">
+                            <img src="./assets/close.svg" class="btn_logo" alt="">
+                            <span class="btn-label" id="plex_signout_button_text" data-page-text="wrapperr_sign_out">Sign out</span>
+                        </button>
+                    </div>
+                </form>
+
             </div>
-            <div class="snowflake">
-                ❆
+
+            <span id="loading_icon" class="spinner spinner-block" role="status" aria-label="Loading..." hidden></span>
+
+            <div id="results"></div>
+
+            <div class="form-group" id="results_error_div">
+                <div id="results_error" class="form-message"></div>
             </div>
-            <div class="snowflake">
-                ❄
-            </div>
-            <div class="snowflake">
-                ❅
-            </div>
-            <div class="snowflake">
-                ❆
-            </div>
-            <div class="snowflake">
-                ❄
-            </div>
-            <div class="snowflake">
-                ❅
-            </div>
-            <div class="snowflake">
-                ❆
-            </div>
-            <div class="snowflake">
-                ❄
-            </div>
-        
+
+            <div id="share_link_container"></div>
+
         </div>
 
-    </div>
-</div>
+        <div class="front-deck" aria-hidden="true">
+            <div class="deck-card deck-card-1"><span class="deck-eyebrow"></span><span class="deck-number">1 337</span><span class="deck-line"></span><span class="deck-line deck-line-short"></span></div>
+            <div class="deck-card deck-card-2"><span class="deck-eyebrow"></span><span class="deck-rank">1</span><span class="deck-line"></span><span class="deck-rank">2</span><span class="deck-line"></span><span class="deck-rank">3</span><span class="deck-line deck-line-short"></span></div>
+            <div class="deck-card deck-card-3"><span class="deck-ring"></span><span class="deck-line"></span><span class="deck-line deck-line-short"></span></div>
+        </div>
 
-<div class="footer" id="footer">
-    <div class="footer-elements">
-        <a class="footer-link" href="./">Wrapperr</a> |
-        <a class="footer-link" href="./admin">Admin</a> |
-        <a class="footer-link" id="github_link" href="https://github.com/aunefyren/wrapperr" target="_blank">GitHub</a>
-    </div>
-</div>
+    </section>
 
-</div>
-    <div class="content" id="search_results">
-</div>
+    <div class="snowflakes" aria-hidden="true" id="snowflakes" hidden>
+        <div class="snowflake">❅</div><div class="snowflake">❅</div><div class="snowflake">❆</div><div class="snowflake">❄</div><div class="snowflake">❅</div>
+        <div class="snowflake">❆</div><div class="snowflake">❄</div><div class="snowflake">❅</div><div class="snowflake">❆</div><div class="snowflake">❄</div>
+    </div>
+
+</main>
+
+<footer class="footer" id="footer">
+    <a class="footer-link" href="./">Wrapperr</a>
+    <span aria-hidden="true">·</span>
+    <a class="footer-link" href="./admin">Admin</a>
+    <span aria-hidden="true">·</span>
+    <a class="footer-link" id="github_link" href="https://github.com/aunefyren/wrapperr" target="_blank" rel="noopener">GitHub</a>
+</footer>
+
+<div id="search_results" hidden></div>
 
 <script src="./js/frontpage.js"></script>
 
 </body>
-
 </html>

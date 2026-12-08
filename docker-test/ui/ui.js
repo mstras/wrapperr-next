@@ -239,6 +239,12 @@ async function openWrapped(page, context, user, entry) {
   }, null, { timeout: 120000 });
   const error = await page.$eval("#results_error", (el) => el.textContent.trim()).catch(() => "");
   if (error) entry.notes.push("results_error: " + error);
+  // The wrapped page is a story, one card at a time. "See it all" lays every
+  // card out in a grid, so the full-page shot and the tiles show them all.
+  if (await page.$("[data-story=grid]")) {
+    await page.click(".story-card [data-story=grid]");
+    await page.waitForTimeout(400);
+  }
   await scrollThrough(page);
 }
 
@@ -265,6 +271,10 @@ async function tour(browser, opts) {
       await page.goto(`${WR}/?hash=${hash}`);
       await settle(page);
       await page.waitForFunction(() => getComputedStyle(document.getElementById("login_content")).display === "none", null, { timeout: 30000 }).catch(() => {});
+      if (await page.$("[data-story=grid]")) {
+        await page.click(".story-card [data-story=grid]");
+        await page.waitForTimeout(400);
+      }
       await scrollThrough(page);
     });
   }
