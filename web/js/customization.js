@@ -119,6 +119,15 @@ function loadAdminPage() {
     html += '<input type="number" class="form-control" id="poster_cache_max_age_days" value="' + escapeHtml(poster_cache_max_age_days) + '" min="1" max="365" autocomplete="off" placeholder="30" required /></label>';
     html += '</div>';
 
+    html += '<div class="form-group">';
+    html += '<label for="front_page_posters" title="Show cached movie and TV posters, faded, behind the front page. Anyone who opens the front page can see which titles were watched on this server (artwork only, no names or users). Needs posters enabled.">Posters on the front page:<br>';
+    html += '<input type="checkbox" class="form-control" id="front_page_posters" ';
+    if(front_page_posters) {
+        html += 'checked="' + front_page_posters + '" ';
+    }
+    html += '/></label>';
+    html += '</div>';
+
     html += '<div class="form-group newline">';
     html += '<hr>';
     html += '</div>';
@@ -1132,6 +1141,7 @@ function set_wrapperr_customization_call() {
     stats_top_list_length = parseInt(document.getElementById("stats_top_list_length").value);
     enable_posters = document.getElementById('enable_posters').checked;
     poster_cache_max_age_days = parseInt(document.getElementById("poster_cache_max_age_days").value) || 30;
+    front_page_posters = document.getElementById('front_page_posters').checked;
     obfuscate_other_users = document.getElementById('obfuscate_other_users').value;
 
     get_user_movie_stats = document.getElementById('get_user_movie_stats').checked;
@@ -1273,6 +1283,7 @@ function set_wrapperr_customization_call() {
             "stats_top_list_length" : stats_top_list_length,
             "enable_posters" : enable_posters,
             "poster_cache_max_age_days" : poster_cache_max_age_days,
+            "front_page_posters" : front_page_posters,
             "obfuscate_other_users": obfuscate_other_users,
             "get_user_movie_stats" : get_user_movie_stats,
             "get_user_movie_stats_title" : get_user_movie_stats_title,

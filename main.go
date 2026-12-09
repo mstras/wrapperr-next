@@ -203,6 +203,7 @@ func initRouter(config models.WrapperrConfig) *gin.Engine {
 			open.POST("/login/plex-auth", sameOrigin, routes.ApiLoginPlexAuth)
 			open.POST("/logout", sameOrigin, routes.ApiLogout)
 			open.GET("/get/poster/:serverHash/:filename", routes.ApiGetPoster)
+			open.GET("/get/front-page-posters", routes.ApiGetFrontPagePosters)
 			open.POST("/download/poster", routes.ApiDownloadPoster)
 
 			// admin pages

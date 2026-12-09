@@ -312,7 +312,7 @@ function runCountUps(slide, instant) {
             return;
         }
         var start = performance.now();
-        var duration = Math.min(1600, 700 + target / 50);
+        var duration = Math.min(2800, 1300 + target / 40);
         var token = String(start);
         element.setAttribute("data-count-run", token);
         var step = function(now) {
