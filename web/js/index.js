@@ -278,6 +278,69 @@ function get_user_links() {
     return;
 }
 
+// load_front_page_posters fills the front page backdrop with cached posters
+// (STYLE_GUIDE.md §4.1). The server answers with an empty list unless the
+// admin turned on "Posters on the front page"; a handful of posters is not
+// enough for a wall, so then nothing is shown.
+function load_front_page_posters() {
+    var xhttp = new XMLHttpRequest();
+    xhttp.onreadystatechange = function() {
+        if (this.readyState != 4 || this.status != 200) {
+            return;
+        }
+        try {
+            var result = JSON.parse(this.responseText);
+            render_front_page_posters(result.data || []);
+        } catch (error) {
+            console.log('Front page posters: ' + error);
+        }
+    };
+    xhttp.open("get", api_url + "get/front-page-posters");
+    xhttp.send();
+}
+
+function render_front_page_posters(posters) {
+    var MIN_POSTERS = 6;
+    var COLUMNS = 9;
+    var PER_COLUMN = 6;
+    if (!Array.isArray(posters) || posters.length < MIN_POSTERS || document.getElementById('front_posters')) {
+        return;
+    }
+
+    var holder = document.createElement('div');
+    holder.id = 'front_posters';
+    holder.className = 'front-posters';
+    holder.setAttribute('aria-hidden', 'true');
+
+    var next = 0;
+    for (var c = 0; c < COLUMNS; c++) {
+        var column = document.createElement('div');
+        column.className = 'front-posters-col';
+        var cells = [];
+        for (var r = 0; r < PER_COLUMN; r++) {
+            cells.push(posters[next % posters.length]);
+            next += 1;
+        }
+        // Each column holds its posters twice, so the slow scroll loops
+        // without a jump.
+        cells.concat(cells).forEach(function(poster) {
+            if (!/^[a-f0-9]{16}$/.test(poster.server_hash) || !/^[0-9]+\.jpg$/.test(poster.file)) {
+                return;
+            }
+            var img = document.createElement('img');
+            img.src = api_url + 'get/poster/' + encodeURIComponent(poster.server_hash) + '/' + encodeURIComponent(poster.file);
+            img.alt = '';
+            img.decoding = 'async';
+            img.addEventListener('error', function() { img.hidden = true; });
+            column.appendChild(img);
+        });
+        holder.appendChild(column);
+    }
+
+    document.body.insertBefore(holder, document.body.firstChild);
+    requestAnimationFrame(function() { holder.classList.add('front-posters-shown'); });
+}
+
 // Helper function to get the API base URL
 function get_api_base_url() {
     try {
@@ -367,6 +430,9 @@ function get_wrapper_version(link_mode, hash) {
             if(!link_mode) {
                 // Set the current version in the footer
                 document.getElementById('github_link').textContent = 'GitHub (' + result.wrapperr_version + ')';
+
+                // Faded posters behind the front page, when the admin allows it.
+                load_front_page_posters();
 
                 // Set the client key in the JS variable
                 client_key = result.client_key;

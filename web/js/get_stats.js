@@ -191,8 +191,88 @@ function slideHtml(opts) {
     var html = "<section class='" + classes + "' data-duration='" + (opts.duration || 7000) + "' aria-roledescription='slide'" +
         (opts.label ? " aria-label='" + escapeHtml(opts.label) + "'" : "") + ">";
     html += "<div class='slide-shapes' aria-hidden='true'><i class='shape shape-a'></i><i class='shape shape-b'></i><i class='shape shape-c'></i></div>";
+    if (opts.wall) {
+        html += posterWallHtml(opts.wall);
+    }
     html += "<div class='slide-body'>" + opts.body + "</div>";
     html += "</section>";
+    return html;
+}
+
+// --- Posters on cards (§5.10) ------------------------------------------------------
+// posterItems collects items with a poster, in list order, from:
+//   "movies" / "shows"  the user's top movies or shows
+//   "user"              both, alternating (movie, show, movie, ...)
+//   "year"              the server-wide top movies and shows, alternating
+// Empty when posters are off. Music has no posters.
+function posterItems(source, limit) {
+    if (!functions.enable_posters) {
+        return [];
+    }
+    var lists = [];
+    try {
+        var u = results.user;
+        var y = results.year_stats;
+        if ((source === "movies" || source === "user") && functions.get_user_movie_stats && !u.user_movies.error) {
+            lists.push(u.user_movies.data.movies_duration || []);
+        }
+        if ((source === "shows" || source === "user") && functions.get_user_show_stats && !u.user_shows.error) {
+            lists.push(u.user_shows.data.shows_duration || []);
+        }
+        if (source === "year" && !y.error) {
+            if (functions.get_year_stats_movies && !y.year_movies.error) { lists.push(y.year_movies.data.movies_duration || []); }
+            if (functions.get_year_stats_shows && !y.year_shows.error) { lists.push(y.year_shows.data.shows_duration || []); }
+        }
+    } catch (e) {
+        return [];
+    }
+
+    var items = [];
+    var seen = {};
+    var longest = lists.reduce(function(max, list) { return Math.max(max, list.length); }, 0);
+    for (var i = 0; i < longest && items.length < (limit || 12); i++) {
+        lists.forEach(function(list) {
+            var item = list[i];
+            if (item && hasPoster(item) && items.length < (limit || 12)) {
+                var key = item.tautulli_server_hash + item.thumb;
+                if (!seen[key]) {
+                    seen[key] = true;
+                    items.push(item);
+                }
+            }
+        });
+    }
+    return items;
+}
+
+function posterTag(item, className) {
+    return posterImgTag(item.tautulli_server_hash, item.rating_key, item.thumb, {className: className || "", alt: "", fallback: "hide"});
+}
+
+// posterWallHtml is a faded, tilted wall of posters behind a card's text.
+// It needs three posters; fewer would look like a mistake.
+function posterWallHtml(items) {
+    if (!items || items.length < 3) {
+        return "";
+    }
+    var html = "<div class='slide-wall' aria-hidden='true'><div class='slide-wall-grid'>";
+    for (var i = 0; i < 15; i++) {
+        html += "<span class='slide-wall-cell'>" + posterTag(items[i % items.length]) + "</span>";
+    }
+    html += "</div></div>";
+    return html;
+}
+
+// posterStackHtml fans out up to three posters, for a card's picture.
+function posterStackHtml(items) {
+    if (!items || items.length === 0) {
+        return "";
+    }
+    var html = "<div class='poster-stack poster-stack-" + Math.min(3, items.length) + "'>";
+    items.slice(0, 3).forEach(function(item) {
+        html += posterTag(item, "poster-stack-item");
+    });
+    html += "</div>";
     return html;
 }
 
@@ -222,7 +302,7 @@ function factSlide(opts) {
     if (opts.media) { body += "<div class='slide-media'>" + opts.media + "</div>"; }
     if (opts.sub) { body += "<p class='slide-sub'>" + opts.sub + "</p>"; }
     if (opts.extra) { body += opts.extra; }
-    return slideHtml({palette: opts.palette, accent: opts.accent, kind: opts.kind || "fact", duration: opts.duration || 7500, body: body});
+    return slideHtml({palette: opts.palette, accent: opts.accent, kind: opts.kind || "fact", duration: opts.duration || 9500, wall: opts.wall, body: body});
 }
 
 // heroSlide opens a section: giant number, then the section's sentences.
@@ -235,7 +315,7 @@ function heroSlide(opts) {
     }
     body += "<h2 class='slide-title'>" + opts.title + "</h2>";
     if (opts.sub) { body += "<p class='slide-sub'>" + opts.sub + "</p>"; }
-    return slideHtml({palette: opts.palette, kind: "hero", duration: 6000, body: body});
+    return slideHtml({palette: opts.palette, kind: "hero", duration: 8000, wall: opts.wall, body: body});
 }
 
 // posterOrIllustration is a poster when one exists and posters are on,
@@ -374,7 +454,7 @@ function load_introduction() {
     body += "<h1 class='slide-title slide-title-xl'>" + ReplaceStandardStrings(functions.stats_intro_title) + "</h1>";
     body += "<p class='slide-sub'>" + ReplaceStandardStrings(functions.stats_intro_subtitle) + "</p>";
     body += "<div class='slide-actions'><button type='button' class='slide-cta' data-story='next'>" + escapeHtml(pageText("wrapperr_story_start")) + storyIcon("next") + "</button></div>";
-    return slideHtml({palette: SECTION_PALETTES.intro, kind: "intro", duration: 6000, body: body});
+    return slideHtml({palette: SECTION_PALETTES.intro, kind: "intro", duration: 8000, wall: posterItems("user", 12), body: body});
 }
 
 // --- Top lists (§5.9) ------------------------------------------------------------
@@ -442,7 +522,7 @@ function topListSlide(opts) {
         body += "<div class='slide-tools'>" + tools + "</div>";
     }
 
-    return slideHtml({palette: "night", accent: opts.accent, kind: "list", duration: 11000, body: body});
+    return slideHtml({palette: "night", accent: opts.accent, kind: "list", duration: 14000, body: body});
 }
 
 function itemTitle(item, music, show) {
@@ -533,7 +613,7 @@ function load_movies() {
 
     if(data.movie_plays > 1) {
 
-        text += heroSlide({palette: palette, eyebrow: eyebrow, count: data.movie_plays,
+        text += heroSlide({palette: palette, eyebrow: eyebrow, count: data.movie_plays, wall: posterItems("movies", 12),
             title: ReplaceStandardStrings(functions.get_user_movie_stats_subtitle),
             sub: ReplaceStandardStrings(functions.get_user_movie_stats_subsubtitle)});
 
@@ -587,7 +667,7 @@ function empty_section_html(palette, title, subtitle, subsubtitle) {
     body += "<h2 class='slide-title'>" + ReplaceStandardStrings(subtitle) + "</h2>";
     body += illustrationHtml("bored.svg");
     body += "<p class='slide-sub'>" + ReplaceStandardStrings(subsubtitle) + "</p>";
-    return slideHtml({palette: palette, kind: "empty", duration: 5000, body: body});
+    return slideHtml({palette: palette, kind: "empty", duration: 6500, body: body});
 }
 
 // --- Shows -----------------------------------------------------------------------
@@ -601,7 +681,7 @@ function load_shows() {
     if(data.show_plays >= 1) {
         var single = data.show_plays == 1;
 
-        text += heroSlide({palette: palette, eyebrow: eyebrow, count: data.show_plays,
+        text += heroSlide({palette: palette, eyebrow: eyebrow, count: data.show_plays, wall: posterItems("shows", 12),
             title: ReplaceStandardStrings(single ? functions.get_user_show_stats_subtitle_one : functions.get_user_show_stats_subtitle),
             sub: ReplaceStandardStrings(single ? functions.get_user_show_stats_subsubtitle_one : functions.get_user_show_stats_subsubtitle)});
 
@@ -747,7 +827,7 @@ function completion_movie(user_movie_finishing_percent, single, functions_data) 
         eyebrow: escapeHtml(functions_data.get_user_movie_stats_title),
         stat: stat,
         lead: "<b>" + ReplaceStandardStrings(template.replaceAll('{movie_finish_percent}', percent)) + "</b>",
-        media: user_movie_finishing_percent >= 90.0 ? illustrationHtml("champion.svg") : "",
+        media: user_movie_finishing_percent >= 90.0 ? illustrationHtml("champion.svg") : posterStackHtml(posterItems("movies", 3)),
         sub: escapeHtml(functions_data.get_user_movie_stats_movie_completion_subtitle)
     });
 }
@@ -830,12 +910,12 @@ function you_spent(time, category, functions_data) {
     if(category === 'movies') {
         return factSlide({palette: SECTION_PALETTES.movies, kind: "spent", eyebrow: escapeHtml(functions_data.get_user_movie_stats_title), stat: stat,
             lead: ReplaceStandardStrings(functions_data.get_user_movie_stats_spent_title.replaceAll('{movie_sum_duration}', time_str)),
-            media: illustrationHtml("watching-tv.svg")});
+            media: posterStackHtml(posterItems("movies", 3)) || illustrationHtml("watching-tv.svg")});
     }
     if(category === 'shows') {
         return factSlide({palette: SECTION_PALETTES.shows, kind: "spent", eyebrow: escapeHtml(functions_data.get_user_show_stats_title), stat: stat,
             lead: ReplaceStandardStrings(functions_data.get_user_show_stats_spent_title.replaceAll('{show_sum_duration}', time_str)),
-            media: illustrationHtml("watching-tv.svg")});
+            media: posterStackHtml(posterItems("shows", 3)) || illustrationHtml("watching-tv.svg")});
     }
     var sub = "";
     if(time > 3600) {
@@ -889,7 +969,7 @@ function renderBirthDecadeCard(birthDecadeData, configStrings, mediaType) {
 
     return factSlide({palette: palette, kind: "decade", eyebrow: eyebrow,
         stat: "<span class='stat-number'>" + escapeHtml(age) + "</span>",
-        lead: "<b>" + lead + "</b>", sub: sub, extra: chart, duration: 9000});
+        lead: "<b>" + lead + "</b>", sub: sub, extra: chart, duration: 11000});
 }
 
 function movie_birth_decade_card(birth_decade_data, functions_data) {
@@ -959,7 +1039,7 @@ function load_users() {
     var eyebrow = ReplaceStandardStrings(functions.get_year_stats_title);
     var text = "";
 
-    text += heroSlide({palette: palette, eyebrow: eyebrow,
+    text += heroSlide({palette: palette, eyebrow: eyebrow, wall: posterItems("year", 12),
         title: ReplaceStandardStrings(functions.get_year_stats_subtitle),
         sub: ReplaceStandardStrings(functions.get_year_stats_subsubtitle)});
 
@@ -994,7 +1074,7 @@ function load_users() {
             }
             text += factSlide({palette: palette, kind: "server", eyebrow: eyebrow,
                 stat: countUpHtml(Math.floor(total / 60), "stat-number") + "<span class='stat-unit'>" + escapeHtml(functions.wrapperr_minute_plural) + "</span>",
-                lead: lead, extra: extra, duration: 9000});
+                lead: lead, media: posterStackHtml(posterItems("year", 3)), extra: extra, duration: 11000});
         }
     }
 
@@ -1102,7 +1182,7 @@ function load_personality() {
     });
     body += "</ul>";
 
-    return slideHtml({palette: SECTION_PALETTES.personality, kind: "personality", duration: 9000, body: body});
+    return slideHtml({palette: SECTION_PALETTES.personality, kind: "personality", duration: 11000, wall: posterItems("user", 12), body: body});
 }
 
 function personaGlyph(persona) {
@@ -1174,6 +1254,10 @@ function load_summary() {
                 body += "<div class='summary-stat'><span class='summary-stat-label'>" + escapeHtml(pageText("wrapperr_share_card_plays")) + "</span>" + countUpHtml(totals.plays, "summary-stat-value") + "</div>";
             body += "</div>";
         body += "</div>";
+        var strip = posterItems("user", 6).filter(function(item) { return !hero || item.thumb !== hero.thumb || item.tautulli_server_hash !== hero.tautulli_server_hash; }).slice(0, 5);
+        if (strip.length >= 3) {
+            body += "<div class='summary-strip' aria-hidden='true'>" + strip.map(function(item) { return "<span>" + posterTag(item) + "</span>"; }).join("") + "</div>";
+        }
         body += "<div class='summary-lists'>";
         lists.forEach(function(list) {
             body += "<div class='summary-list'><p class='summary-list-title'>" + escapeHtml(list.title) + "</p><ol>";
@@ -1199,7 +1283,7 @@ function load_summary() {
         body += "</div>";
     }
 
-    return slideHtml({palette: SECTION_PALETTES.summary, kind: "summary", duration: 12000, body: body});
+    return slideHtml({palette: SECTION_PALETTES.summary, kind: "summary", duration: 15000, body: body});
 }
 
 // --- Outro ------------------------------------------------------------------------------
@@ -1214,7 +1298,7 @@ function load_outro() {
         body += "<button type='button' class='slide-cta' data-story='replay'>" + storyIcon("replay") + escapeHtml(pageText("wrapperr_story_replay")) + "</button>";
         body += "<button type='button' class='slide-cta slide-cta-ghost' data-action='go_to' data-href='" + escapeHtml(url_home) + "' id='return_home_button'>" + storyIcon("home") + escapeHtml(pageText("wrapperr_return")) + "</button>";
     body += "</div>";
-    return slideHtml({palette: SECTION_PALETTES.outro, kind: "outro", duration: 8000, body: body});
+    return slideHtml({palette: SECTION_PALETTES.outro, kind: "outro", duration: 10000, wall: posterItems("user", 12), body: body});
 }
 
 // --- Share link -------------------------------------------------------------------------

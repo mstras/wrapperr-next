@@ -314,3 +314,53 @@ func TestEnforcePosterCacheLimitEvictsOldest(t *testing.T) {
 		t.Error("newest poster was evicted while under the limits")
 	}
 }
+
+func TestListCachedPostersNewestFirstAndOnlyOwnFiles(t *testing.T) {
+	dir := usePosterDir(t)
+	hash := "0123456789abcdef"
+	if err := os.MkdirAll(filepath.Join(dir, hash), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.MkdirAll(filepath.Join(dir, "not-a-hash"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+
+	write := func(path string, age time.Duration, body string) {
+		t.Helper()
+		if err := os.WriteFile(path, []byte(body), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		when := time.Now().Add(-age)
+		if err := os.Chtimes(path, when, when); err != nil {
+			t.Fatal(err)
+		}
+	}
+	write(filepath.Join(dir, hash, "100.jpg"), 3*time.Hour, "old")
+	write(filepath.Join(dir, hash, "200.jpg"), time.Hour, "new")
+	write(filepath.Join(dir, hash, "300.jpg"), 2*time.Hour, "")          // empty: skipped
+	write(filepath.Join(dir, hash, "notes.txt"), time.Minute, "x")       // not a poster name
+	write(filepath.Join(dir, "not-a-hash", "400.jpg"), time.Minute, "x") // not a server hash
+
+	got := ListCachedPosters(10)
+	want := []CachedPoster{{ServerHash: hash, File: "200.jpg"}, {ServerHash: hash, File: "100.jpg"}}
+	if len(got) != len(want) {
+		t.Fatalf("got %v, want %v", got, want)
+	}
+	for i := range want {
+		if got[i] != want[i] {
+			t.Fatalf("got %v, want %v", got, want)
+		}
+	}
+
+	if limited := ListCachedPosters(1); len(limited) != 1 || limited[0].File != "200.jpg" {
+		t.Fatalf("limit 1: got %v", limited)
+	}
+}
+
+func TestListCachedPostersWithoutDirectory(t *testing.T) {
+	dir := usePosterDir(t)
+	posters_base_path = filepath.Join(dir, "missing")
+	if got := ListCachedPosters(5); got == nil || len(got) != 0 {
+		t.Fatalf("got %v, want an empty list", got)
+	}
+}

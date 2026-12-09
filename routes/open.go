@@ -662,6 +662,28 @@ func ApiLogout(context *gin.Context) {
 	context.JSON(http.StatusOK, gin.H{"message": "Logged out.", "error": false})
 }
 
+// frontPagePosterLimit caps the posters listed for the front page backdrop.
+const frontPagePosterLimit = 40
+
+// ApiGetFrontPagePosters lists cached posters for the front page backdrop.
+// It answers with an empty list unless the admin turned on both posters and
+// front_page_posters: the backdrop shows anyone visiting the front page which
+// titles were watched on the server (as artwork, without names or users).
+func ApiGetFrontPagePosters(context *gin.Context) {
+	config, err := files.GetConfig()
+	if err != nil {
+		context.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to load config"})
+		return
+	}
+
+	posters := []files.CachedPoster{}
+	if config.WrapperrCustomize.EnablePosters && config.WrapperrCustomize.FrontPagePosters {
+		posters = files.ListCachedPosters(frontPagePosterLimit)
+	}
+
+	context.JSON(http.StatusOK, gin.H{"error": false, "data": posters})
+}
+
 // ApiGetPoster serves cached poster images
 func ApiGetPoster(context *gin.Context) {
 	serverHash := context.Param("serverHash")

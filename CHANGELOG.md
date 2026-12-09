@@ -5,6 +5,21 @@ All notable changes to Wrapperr Next. Wrapperr Next is a fork of
 ([aunefyren](https://github.com/aunefyren)); see its releases for the history
 before the fork.
 
+## v1.1.0 — unreleased
+
+### New
+
+- **Poster backdrop on the front page.** Faded, tilted columns of your cached movie and TV posters scroll slowly behind the front page. Turn it on under **Customization → Posters on the front page** (posters must be enabled). It is off by default, because it shows anyone who opens the front page which titles were watched on the server — artwork only, no names or users.
+- **More posters on the cards.** A faded poster wall sits behind the intro, the movies, shows and server-wide opening cards, the personality card and the outro. The "time spent" cards, the completion card and the server-wide time card show a fanned stack of your top posters instead of an illustration. The summary card adds a strip of five more posters. Music cards are unchanged (Tautulli has no posters for music here).
+
+### Changed
+
+- **Slower, calmer story.** Cards cross-fade over 0.8s instead of 0.35s, their contents come in one by one more slowly, numbers count up for longer, and every card stays on screen 1.5–3s longer (e.g. facts 9.5s, top lists 14s, summary 15s).
+
+### API
+
+- `GET /api/get/front-page-posters` (open): up to 40 cached posters, newest first, as `{server_hash, file}` pairs for `GET /api/get/poster/…`. Answers with an empty list unless both `enable_posters` and the new `front_page_posters` customization option are on.
+
 ## v1.0.0 — 2026-12-07
 
 The first release of Wrapperr Next: the same Wrapperr engine (Tautulli

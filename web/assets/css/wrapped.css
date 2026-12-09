@@ -47,6 +47,73 @@ body.front-page {
     pointer-events: none;
 }
 
+/* --- Poster backdrop (§4.1): faded columns of cached posters that scroll
+   slowly behind the front page. Off unless the admin turns it on. --- */
+
+.front-posters {
+    position: fixed;
+    inset: -10% -10%;
+    z-index: 0;
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    gap: 16px;
+    transform: rotate(-8deg);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 2.4s ease;
+    -webkit-mask-image: radial-gradient(120% 90% at 50% 40%, #000 30%, transparent 85%);
+    mask-image: radial-gradient(120% 90% at 50% 40%, #000 30%, transparent 85%);
+}
+
+.front-posters.front-posters-shown {
+    opacity: 0.16;
+}
+
+:root[data-theme="light"] .front-posters.front-posters-shown {
+    opacity: 0.12;
+}
+
+@media (prefers-color-scheme: light) {
+    :root:not([data-theme]) .front-posters.front-posters-shown {
+        opacity: 0.12;
+    }
+}
+
+.front-posters-col {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    animation: front-posters-up 140s linear infinite;
+}
+
+.front-posters-col:nth-child(even) {
+    animation-name: front-posters-down;
+    animation-duration: 170s;
+}
+
+.front-posters-col img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+@keyframes front-posters-up {
+    from { transform: translateY(0); }
+    to { transform: translateY(-50%); }
+}
+
+@keyframes front-posters-down {
+    from { transform: translateY(-50%); }
+    to { transform: translateY(0); }
+}
+
+/* The story covers the page: the backdrop stops. */
+body.story-open .front-posters {
+    display: none;
+}
+
 /* --- Header --- */
 
 .front-header {
@@ -438,7 +505,7 @@ body.story-open.story-grid {
     background:
         radial-gradient(60% 70% at 50% 45%, color-mix(in srgb, var(--story-glow) 55%, transparent), transparent 70%),
         #07080B;
-    transition: background-color 0.6s;
+    transition: background-color 1s;
 }
 
 .story-stage {
@@ -589,13 +656,13 @@ body.story-open.story-grid {
     color: var(--s-ink);
     opacity: 0;
     visibility: hidden;
-    transition: opacity 0.35s ease, visibility 0s linear 0.35s;
+    transition: opacity 0.8s ease, visibility 0s linear 0.8s;
 }
 
 .slide.is-active {
     opacity: 1;
     visibility: visible;
-    transition: opacity 0.35s ease, visibility 0s;
+    transition: opacity 0.8s ease, visibility 0s;
 }
 
 .slide-body {
@@ -659,7 +726,7 @@ body.story-open.story-grid {
 .shape {
     position: absolute;
     display: block;
-    transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition: transform 1.6s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .shape-a { background: var(--s-a); }
@@ -702,7 +769,7 @@ body.story-open.story-grid {
 .story[data-mode="story"] .slide:not(.is-active) .shape-b { transform: translateY(20cqi) rotate(30deg); }
 
 .story[data-mode="story"] .slide .slide-body > * {
-    transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition: opacity 0.9s ease, transform 1.1s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .story[data-mode="story"] .slide:not(.is-active) .slide-body > * {
@@ -710,10 +777,11 @@ body.story-open.story-grid {
     transform: translateY(5cqi);
 }
 
-.story[data-mode="story"] .slide.is-active .slide-body > *:nth-child(2) { transition-delay: 0.08s; }
-.story[data-mode="story"] .slide.is-active .slide-body > *:nth-child(3) { transition-delay: 0.16s; }
-.story[data-mode="story"] .slide.is-active .slide-body > *:nth-child(4) { transition-delay: 0.24s; }
-.story[data-mode="story"] .slide.is-active .slide-body > *:nth-child(n+5) { transition-delay: 0.32s; }
+.story[data-mode="story"] .slide.is-active .slide-body > *:nth-child(1) { transition-delay: 0.2s; }
+.story[data-mode="story"] .slide.is-active .slide-body > *:nth-child(2) { transition-delay: 0.4s; }
+.story[data-mode="story"] .slide.is-active .slide-body > *:nth-child(3) { transition-delay: 0.6s; }
+.story[data-mode="story"] .slide.is-active .slide-body > *:nth-child(4) { transition-delay: 0.8s; }
+.story[data-mode="story"] .slide.is-active .slide-body > *:nth-child(n+5) { transition-delay: 1s; }
 
 /* --- Type --- */
 
@@ -884,6 +952,111 @@ body.story-open.story-grid {
     stroke-width: 3;
 }
 
+/* Poster wall: faded, tilted posters behind a card's text (§5.10). */
+
+.slide-wall {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.slide-wall-grid {
+    position: absolute;
+    left: -30%;
+    top: -18%;
+    width: 160%;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 3cqi;
+    transform: rotate(-12deg);
+    opacity: 0.3;
+    filter: grayscale(0.35);
+    transition: transform 14s linear;
+}
+
+.slide-wall-cell img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: 2.4cqi;
+}
+
+/* Odd columns sit lower, like a poster wall. */
+.slide-wall-cell:nth-child(5n+2),
+.slide-wall-cell:nth-child(5n+4) {
+    transform: translateY(40%);
+}
+
+/* The card colour washes over the wall where the text sits. */
+.slide-wall::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(to bottom, color-mix(in srgb, var(--s-bg) 25%, transparent) 0%, color-mix(in srgb, var(--s-bg) 82%, transparent) 38%, color-mix(in srgb, var(--s-bg) 88%, transparent) 70%, color-mix(in srgb, var(--s-bg) 60%, transparent) 100%);
+}
+
+/* The wall drifts slowly while its card is open. */
+.story[data-mode="story"] .slide.is-active .slide-wall-grid {
+    transform: rotate(-12deg) translateY(-8%);
+}
+
+/* With a wall, the corner shapes step back. */
+.slide:has(.slide-wall) .shape {
+    opacity: 0.35;
+}
+
+/* Poster stack: up to three posters fanned out (§5.10). */
+
+.poster-stack {
+    position: relative;
+    width: 58cqi;
+    height: 52cqi;
+    margin: 0 auto;
+}
+
+.poster-stack-item {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 30cqi;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: 2.6cqi;
+    box-shadow: 0 3cqi 8cqi rgba(0, 0, 0, 0.35);
+    transition: transform 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) 0.6s;
+}
+
+.poster-stack-item:nth-child(1) { z-index: 3; transform: translateX(-50%); }
+.poster-stack-item:nth-child(2) { z-index: 2; transform: translateX(-102%) rotate(-11deg) translateY(4cqi); }
+.poster-stack-item:nth-child(3) { z-index: 1; transform: translateX(2%) rotate(11deg) translateY(4cqi); }
+.poster-stack-2 .poster-stack-item:nth-child(1) { transform: translateX(-80%) rotate(-5deg); }
+.poster-stack-2 .poster-stack-item:nth-child(2) { transform: translateX(-20%) rotate(6deg) translateY(3cqi); }
+
+/* Closed card: the stack is gathered, and fans out as the card opens. */
+.story[data-mode="story"] .slide:not(.is-active) .poster-stack-item {
+    transform: translateX(-50%) !important;
+}
+
+/* Summary: a strip of the year's posters. */
+
+.summary-strip {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 2cqi;
+}
+
+.summary-strip img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: 1.8cqi;
+}
+
 /* Completion ring */
 
 .ring {
@@ -910,7 +1083,7 @@ body.story-open.story-grid {
 .ring-fill {
     stroke: var(--s-ink);
     stroke-linecap: round;
-    transition: stroke-dasharray 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s;
+    transition: stroke-dasharray 2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.5s;
 }
 
 .story[data-mode="story"] .slide:not(.is-active) .ring-fill {
@@ -1332,7 +1505,7 @@ body.story-open.story-grid {
     height: 100%;
     border-radius: inherit;
     background: var(--s-ink);
-    transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s;
+    transition: transform 1.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.7s;
     transform-origin: left center;
 }
 
@@ -1690,6 +1863,14 @@ body.story-open.story-grid {
 @media (prefers-reduced-motion: reduce) {
     .snowflakes {
         display: none !important;
+    }
+
+    .story[data-mode="story"] .slide.is-active .slide-wall-grid {
+        transform: rotate(-12deg);
+    }
+
+    .front-posters-col {
+        animation: none !important;
     }
 
     .story[data-mode="story"] .slide:not(.is-active) .slide-body > *,

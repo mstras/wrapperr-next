@@ -11,6 +11,7 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
+	"regexp"
 	"sort"
 	"strconv"
 	"strings"
@@ -723,4 +724,70 @@ func enqueueForServers(posterRefs []PosterReference, tautulliConfigs []models.Ta
 		}
 		EnqueuePoster(config, ref, maxAgeDays)
 	}
+}
+
+// CachedPoster names one poster file in the cache, as served by
+// GET /api/get/poster/:serverHash/:filename.
+type CachedPoster struct {
+	ServerHash string `json:"server_hash"`
+	File       string `json:"file"`
+}
+
+// The names Wrapperr itself writes: <16 hex>/<metadata id>.jpg. Anything else
+// in the posters directory is skipped.
+var (
+	cachedPosterServerHash = regexp.MustCompile(`^[a-f0-9]{16}$`)
+	cachedPosterFile       = regexp.MustCompile(`^[0-9]+\.jpg$`)
+)
+
+// ListCachedPosters returns up to limit cached posters, newest first. It is
+// used for the front page backdrop (front_page_posters) and only reads names
+// and dates, never the images.
+func ListCachedPosters(limit int) []CachedPoster {
+	type foundPoster struct {
+		poster  CachedPoster
+		modTime time.Time
+	}
+
+	servers, err := os.ReadDir(posters_base_path)
+	if err != nil {
+		return []CachedPoster{}
+	}
+
+	found := []foundPoster{}
+	for _, server := range servers {
+		if !server.IsDir() || !cachedPosterServerHash.MatchString(server.Name()) {
+			continue
+		}
+		entries, err := os.ReadDir(filepath.Join(posters_base_path, server.Name()))
+		if err != nil {
+			continue
+		}
+		for _, entry := range entries {
+			if entry.IsDir() || !cachedPosterFile.MatchString(entry.Name()) {
+				continue
+			}
+			info, err := entry.Info()
+			if err != nil || info.Size() == 0 {
+				continue
+			}
+			found = append(found, foundPoster{
+				poster:  CachedPoster{ServerHash: server.Name(), File: entry.Name()},
+				modTime: info.ModTime(),
+			})
+		}
+	}
+
+	sort.Slice(found, func(i, j int) bool {
+		return found[i].modTime.After(found[j].modTime)
+	})
+	if limit > 0 && len(found) > limit {
+		found = found[:limit]
+	}
+
+	result := make([]CachedPoster, 0, len(found))
+	for _, item := range found {
+		result = append(result, item.poster)
+	}
+	return result
 }

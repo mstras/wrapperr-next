@@ -135,7 +135,13 @@ emphasis.
 
 **Front page:** header (brand, theme toggle, Admin), then a two-column hero:
 headline + subtitle and the sign-in card on the left, a decorative stack of
-three story cards on the right (hidden under 920px). Footer below. The
+three story cards on the right (hidden under 920px). Footer below.
+With **Customization → Posters on the front page** on (and posters on),
+`load_front_page_posters()` puts a backdrop of cached posters behind it:
+nine tilted columns at 16% opacity (12% in light mode), faded out towards
+the edges, scrolling very slowly (140–170s per loop). It needs at least six
+posters and stops while the story is open. It is off by default because it
+shows visitors which titles were watched (artwork only, no names or users). The
 headline, subtitle and search label come from the customization
 (`wrapperr_front_page_*`).
 
@@ -335,6 +341,20 @@ show `&mdash;`. State rows: `.cache-line-error` / `.cache-line-success`.
   `watching-tv.svg`/`music.svg` = time spent, `quest.svg`/`social-event.svg` =
   show buddy, `new-years.svg` = outro.
 
+**More posters on cards** (`posterItems()`, needs posters on; music has none):
+
+- **Poster wall** (`posterWallHtml()`, passed as `wall` to `slideHtml()`):
+  a tilted 5-column wall of the section's posters behind the text, at 30%
+  opacity with the card colour washed over the middle, drifting slowly while
+  the card is open. Used on the intro, the movies/shows/server-wide hero
+  cards, the personality card and the outro. Needs three posters. The corner
+  shapes drop to 35% on a card with a wall.
+- **Poster stack** (`posterStackHtml()`): up to three posters fanned out,
+  gathered while the card is closed. Used on the "time spent" cards for
+  movies and shows, the completion card (below 90%) and the server-wide time
+  card. Falls back to the illustration when there are no posters.
+- **Summary strip:** the next five posters after the #1 poster.
+
 ### 5.11 Loading
 
 `.spinner` is a CSS ring (gold arc). The front page opens behind a full-screen
@@ -372,7 +392,8 @@ cards don't change with the theme (§2.2); the grid view's page does.
 - **Card kinds** (`slideHtml({palette, accent, kind, duration, body})`):
   `intro`, `hero`, `list`, `fact`, `spent`, `decade`, `server`,
   `personality`, `summary`, `empty`, `outro`. `data-duration` is how long the
-  card stays (5–12s; lists and the summary longest).
+  card stays: hero and intro 8s, facts 9.5s, decade/server/personality 11s,
+  outro 10s, top lists 14s, summary 15s, empty sections 6.5s.
 - **Shapes:** three decorative shapes per card (`.shape-a/b/c`), laid out by
   one of four `.shapes-N` variants in rotation, always in the corners. Night
   cards keep one quiet circle bottom-right.
@@ -432,15 +453,20 @@ cards don't change with the theme (§2.2); the grid view's page does.
 
 ## 8. Motion
 
-- Allowed: story card cross-fade (0.35s) and reveal (content rises in,
-  shapes settle, ring and meters fill, numbers count up) when a card opens;
+- Allowed: story card cross-fade (0.8s) and reveal when a card opens:
+  content rises in one element at a time (0.9–1.1s each, 0.2s apart),
+  shapes settle (1.6s), the ring and meters fill (2s / 1.8s), poster stacks
+  fan out, numbers count up (1.3–2.8s), the poster wall drifts. Keep the
+  story unhurried: new motion uses these durations, not faster ones.
+  Also allowed: the front-page poster backdrop's slow scroll;
   progress bars; backdrop colour; hover lifts on tiles and grid cards; the
   sidebar slide-in; the loading fade; the winter snow.
 - Motion answers something the user did or shows what changed. No entrance
   animations on scroll.
 - With `prefers-reduced-motion: reduce`: transitions and animations are off,
   numbers show their final value, and the story **starts paused** (it only
-  moves when the user moves it). The spinner keeps turning slowly.
+  moves when the user moves it). The poster wall and the front-page backdrop
+  stand still. The spinner keeps turning slowly.
 
 ---
 

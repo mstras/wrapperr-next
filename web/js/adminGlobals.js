@@ -29,6 +29,7 @@ var stats_order_by_duration = '';
 var stats_top_list_length = 0;
 var enable_posters = false;
 var poster_cache_max_age_days = 30;
+var front_page_posters = false;
 
 var client_id = '';
 var wrapperr_root = '';

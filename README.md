@@ -39,6 +39,7 @@ Wrapperr is a website-based application for pulling Plex user statistics within 
 | **Share image** | The summary card downloads as a 1080×1920 PNG (Instagram-story size), or opens the phone's share sheet. |
 | **Light and dark** | Dark by default, light mode and "follow the system" on every page. |
 | **Admin dashboard** | A sidebar layout with an overview: setup checklist, status at a glance and a tile per page. |
+| **Posters everywhere** | Poster walls behind the opening cards, fanned poster stacks, a poster strip on the summary, and (optional) a slow-scrolling poster backdrop on the front page. |
 | **Self-hosted fonts** | No calls to Google Fonts; the Content-Security-Policy is tighter as a result. |
 
 Every new piece of wording is customizable (and translatable) from the admin's Customization page, like the rest of Wrapperr.
