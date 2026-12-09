@@ -5,7 +5,7 @@ All notable changes to Wrapperr Next. Wrapperr Next is a fork of
 ([aunefyren](https://github.com/aunefyren)); see its releases for the history
 before the fork.
 
-## v1.1.0 — unreleased
+## v1.1.0 — 2026-12-08
 
 ### New
 
